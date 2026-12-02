@@ -118,10 +118,6 @@
     #tribute-modal { width: min(30rem, calc(100vw - 2rem)); max-width: none; border: 1px solid rgba(255,255,255,.8); border-radius: 1.5rem; padding: 0; background: #fffaf5; color: #20242b; box-shadow: 0 24px 90px rgba(32,36,43,.24); }
     #tribute-modal::backdrop { background: rgba(25,31,38,.44); backdrop-filter: blur(5px); }
     #tribute-modal[open] { animation: tribute-modal-in .3s ease-out both; }
-    .skill-tag { display: inline-flex; border: 1px solid #e8e7e4; border-radius: 9999px; background: #fff; padding: .55rem .85rem; font-size: .8rem; font-weight: 600; color: #555b64; transition: border-color .2s, color .2s, background .2s; }
-    .skill-tag:hover { border-color: #f7c59f; background: #fff5eb; color: #df6416; }
-    .tool-tag { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid #e8e7e4; border-radius: .75rem; background: #fff; padding: .65rem .85rem; font-size: .8rem; font-weight: 700; color: #343942; transition: border-color .2s, transform .2s; }
-    .tool-tag:hover { transform: translateY(-2px); border-color: #f7c59f; }
     @keyframes drop-appear { from { opacity: 0; } to { opacity: var(--drop-opacity); } }
     @keyframes tribute-modal-in { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
     @media (prefers-reduced-motion: reduce) {
@@ -147,8 +143,6 @@
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#experience">Kinh nghiệm</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#skills">Kỹ năng</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#project">Dự án</a>
-        <!-- LIÊN KẾT SANG TRANG BÀI TẬP CSS CƠ BẢN -->
-        <a class="nav-link rounded-lg px-3 py-2 text-sm font-bold text-orange-600 transition hover:text-ink md:p-0" href="CSS-CoBan/index.html">Lab 04 CSS</a>
         <a href="#contact" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600 md:mt-0">
           Kết nối <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
         </a>
@@ -177,13 +171,9 @@
           <p class="mt-6 max-w-xl text-base leading-8 text-muted sm:text-lg">
             Mình yêu thích tạo nên trải nghiệm mua sắm trực tuyến hiệu quả — từ một listing chỉn chu đến một website bán hàng hoạt động thật sự.
           </p>
-          <div class="mt-9 flex flex-wrap gap-3">
+          <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href="#project" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600">
               Khám phá dự án <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
-            </a>
-            <!-- NÚT MỞ TRỰC TIẾP BÀI TẬP LAB 04 (CSS-CoBan) -->
-            <a href="CSS-CoBan/index.html" class="inline-flex items-center justify-center gap-2 rounded-xl border border-orange-300 bg-orange-50 px-6 py-3.5 text-sm font-bold text-orange-600 transition hover:bg-orange-500 hover:text-white">
-              Bài tập Lab 04 (CSS) <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
             </a>
             <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/80 px-6 py-3.5 text-sm font-bold transition hover:border-orange-300 hover:text-orange-600">
               Liên hệ với mình <i class="fa-regular fa-paper-plane text-xs" aria-hidden="true"></i>
@@ -466,6 +456,12 @@
     </div>
   </footer>
 
+  <style>
+    .skill-tag { display: inline-flex; border: 1px solid #e8e7e4; border-radius: 9999px; background: #fff; padding: .55rem .85rem; font-size: .8rem; font-weight: 600; color: #555b64; transition: border-color .2s, color .2s, background .2s; }
+    .skill-tag:hover { border-color: #f7c59f; background: #fff5eb; color: #df6416; }
+    .tool-tag { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid #e8e7e4; border-radius: .75rem; background: #fff; padding: .65rem .85rem; font-size: .8rem; font-weight: 700; color: #343942; transition: border-color .2s, transform .2s; }
+    .tool-tag:hover { transform: translateY(-2px); border-color: #f7c59f; }
+  </style>
   <script>
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
@@ -530,6 +526,7 @@
       const particles = [];
       let maxDrops = window.innerWidth < 640 ? 10 : 18;
 
+      // Paste a direct audio-file URL here if you also want optional background music.
       const BACKGROUND_MUSIC_URL = "";
       const BACKGROUND_MUSIC_VOLUME = 0.18;
 
@@ -632,7 +629,7 @@
       function playTriumphantStinger() {
         const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
         if (!AudioContextConstructor) {
-          soundStatus.textContent = "Trình duyệt chưa hỗ trợ Web Audio.";
+          soundStatus.textContent = "Trình duyệt chưa hỗ trợ Web Audio. Thêm tệp nhạc vào BACKGROUND_MUSIC_URL để thay thế.";
           soundStatus.hidden = false;
           return;
         }
@@ -697,7 +694,9 @@
             bass.stop(noteStart + .5);
           });
         } catch (error) {
-          console.error(error);
+          soundStatus.textContent = "Không thể phát đoạn nhạc tri ân trong trình duyệt này.";
+          soundStatus.hidden = false;
+          console.error("Không thể phát nhạc tri ân:", error);
         }
       }
 
@@ -801,7 +800,9 @@
         lastHeight = window.innerHeight;
         maxDrops = window.innerWidth < 640 ? 10 : 18;
         resizeCanvas();
-        while (drops.length > maxDrops) drops.pop().element.remove();
+        while (drops.length > maxDrops) {
+          drops.pop().element.remove();
+        }
         while (drops.length < maxDrops) makeDrop();
         drops.forEach((drop) => {
           drop.x = Math.min(drop.x, window.innerWidth - drop.width);
@@ -818,18 +819,68 @@
           ? '<i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>Âm thanh bật</span>'
           : '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span>Âm thanh tắt</span>';
         soundStatus.hidden = false;
-        soundStatus.textContent = soundEnabled ? "Âm thanh đã bật. Nhấn một giọt nước để nghe đoạn nhạc tri ân." : "Âm thanh đã tắt.";
-        window.setTimeout(() => { soundStatus.hidden = true; }, 6000);
+
+        if (soundEnabled && BACKGROUND_MUSIC_URL) {
+          try {
+            if (!backgroundMusic) {
+              backgroundMusic = new Audio(BACKGROUND_MUSIC_URL);
+              backgroundMusic.loop = true;
+              backgroundMusic.volume = BACKGROUND_MUSIC_VOLUME;
+            }
+            await backgroundMusic.play();
+            soundStatus.textContent = "Nhạc nền đang phát. Nhấn nút âm thanh lần nữa để tắt.";
+          } catch (error) {
+            soundEnabled = false;
+            soundButton.setAttribute("aria-pressed", "false");
+            soundButton.innerHTML = '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span>Âm thanh tắt</span>';
+            soundStatus.textContent = "Không phát được nhạc nền. Kiểm tra BACKGROUND_MUSIC_URL và quyền truy cập tệp.";
+            console.error("Không thể phát nhạc nền tri ân:", error);
+          }
+        } else if (soundEnabled) {
+          soundStatus.textContent = "Âm thanh đã bật. Nhấn một giọt nước để nghe đoạn nhạc tri ân.";
+          try {
+            const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
+            if (AudioContextConstructor) {
+              audioContext ||= new AudioContextConstructor();
+              if (audioContext.state === "suspended") await audioContext.resume();
+            }
+          } catch (error) {
+            soundStatus.textContent = "Không thể bật âm thanh trong trình duyệt này.";
+            console.error("Không thể khởi tạo Web Audio:", error);
+          }
+        } else {
+          if (backgroundMusic) backgroundMusic.pause();
+          soundStatus.textContent = "Âm thanh đã tắt.";
+        }
+
+        window.setTimeout(() => {
+          soundStatus.hidden = true;
+        }, 6000);
       });
 
       document.getElementById("tribute-close").addEventListener("click", () => tributeDialog.close());
       document.getElementById("tribute-close-cta").addEventListener("click", () => tributeDialog.close());
-      tributeDialog.addEventListener("click", (event) => { if (event.target === tributeDialog) tributeDialog.close(); });
+      tributeDialog.addEventListener("click", (event) => {
+        if (event.target === tributeDialog) tributeDialog.close();
+      });
 
       window.addEventListener("scroll", handleScroll, { passive: true });
       window.addEventListener("resize", updateDropsForResize, { passive: true });
+      window.addEventListener("orientationchange", updateDropsForResize, { passive: true });
+      window.addEventListener("pagehide", () => {
+        if (frameId) window.cancelAnimationFrame(frameId);
+        if (backgroundMusic) backgroundMusic.pause();
+      });
+
       resizeCanvas();
       for (let index = 0; index < maxDrops; index += 1) makeDrop();
+
+      dropLayer.addEventListener("pointermove", (event) => {
+        const target = event.target.closest(".tribute-drop");
+        if (!target || target.disabled) return;
+        const rect = target.getBoundingClientRect();
+        target.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
+      }, { passive: true });
     })();
   </script>
 </body>
