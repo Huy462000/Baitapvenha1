@@ -10,11 +10,12 @@
   <meta property="og:title" content="Nguyễn Thành Huy — E-commerce Executive">
   <meta property="og:description" content="Tối ưu sản phẩm, nội dung và trải nghiệm mua sắm trực tuyến. Khám phá kinh nghiệm và dự án Homie Candle của Nguyễn Thành Huy.">
   <meta property="og:locale" content="vi_VN">
-  <title>Nguyễn Thành Huy | E-commerce Executive Portfolio</title>
+  <title>Nguyễn Thành Huy | E-commerce Executive Portfolio & Lab 04</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -143,6 +144,7 @@
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#experience">Kinh nghiệm</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#skills">Kỹ năng</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#project">Dự án</a>
+        <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-orange-600 transition hover:text-orange-700 md:p-0" href="#lab04-section">Lab 04 CSS</a>
         <a href="#contact" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600 md:mt-0">
           Kết nối <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
         </a>
@@ -175,8 +177,8 @@
             <a href="#project" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600">
               Khám phá dự án <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
             </a>
-            <a href="#contact" class="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/80 px-6 py-3.5 text-sm font-bold transition hover:border-orange-300 hover:text-orange-600">
-              Liên hệ với mình <i class="fa-regular fa-paper-plane text-xs" aria-hidden="true"></i>
+            <a href="#lab04-section" class="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/80 px-6 py-3.5 text-sm font-bold transition hover:border-orange-300 hover:text-orange-600">
+              Xem bài Lab 04 CSS <i class="fa-solid fa-code text-xs" aria-hidden="true"></i>
             </a>
           </div>
           <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-muted">
@@ -456,11 +458,233 @@
     </div>
   </footer>
 
+  <!-- PHẦN BÀI THỰC HÀNH LAB 04: CSS CƠ BẢN -->
+  <div id="lab04-section" class="lab04-wrapper scroll-mt-20">
+    <header class="lab04-header">
+      <div class="nav-container">
+        <a href="../index.html" class="brand">
+          <span class="brand-badge">H<span class="dot">.</span></span>
+          <span>CSS CƠ BẢN — LAB 04</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#thong-tin">Thông tin</a>
+          <a href="#bai-tap">13 Exercises</a>
+          <a href="#kien-thuc">Kiến thức</a>
+          <a href="#danh-gia">Tự đánh giá</a>
+          <a href="#home" class="nav-back">↑ Portfolio chính</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="lab04-main">
+      <!-- 4.1 Thông tin cá nhân & 4.2 Giới thiệu -->
+      <section id="thong-tin" class="lab04-hero-grid">
+        <aside class="card profile-card">
+          <img src="images/2.jpg" alt="Ảnh đại diện Nguyễn Thành Huy" class="avatar"
+               onerror="this.src='https://ui-avatars.com/api/?name=Nguyen+Thanh+Huy&background=f47721&color=fff&size=200'">
+          <h2 class="profile-name">Nguyễn Thành Huy</h2>
+          <p class="profile-sub">Sinh viên Thương mại điện tử — UEH</p>
+          <ul class="profile-meta">
+            <li><strong>MSSV:</strong> <span>89244020058</span></li>
+            <li><strong>Lớp HP:</strong> <span>Phát triển ứng dụng TMĐT</span></li>
+            <li><strong>Học phần:</strong> <span>Chương 3 – Lab 04</span></li>
+          </ul>
+          <a href="https://github.com/Huy462000" target="_blank" rel="noopener noreferrer" class="btn-github">
+            <i class="fa-brands fa-github"></i> GitHub: Huy462000
+          </a>
+        </aside>
+
+        <div class="card intro-card">
+          <span class="section-label">Giới thiệu bài thực hành</span>
+          <h1>Lab 04: Introduction to CSS</h1>
+          <p>
+            Bài thực hành tập trung làm chủ ngôn ngữ định kiểu <strong>CSS (Cascading Style Sheets)</strong> để tách biệt hoàn toàn phần cấu trúc nội dung (HTML) khỏi phần trình bày thẩm mỹ trên trang web.
+          </p>
+          <p>
+            Trong phát triển website hiện đại, CSS giữ vai trò quyết định đến bố cục thị giác, hệ thống màu sắc, kiểu chữ, tính tương thích trên đa thiết bị (Responsive) và nâng cao trải nghiệm tương tác của người dùng ngay từ giây đầu tiên truy cập.
+          </p>
+          <div class="highlight-box">
+            <strong>Phạm vi hoàn thành:</strong> Đầy đủ 13 bài thực hành (Exercise 4.1 – 4.13), bao gồm file <code>lab04-exercise02.html</code> được xây dựng bổ sung từ Exercise 4.1 theo đúng hướng dẫn.
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.3 Danh sách và liên kết đến các Exercise -->
+      <section id="bai-tap">
+        <p class="section-label">Danh mục thực hành</p>
+        <h2 class="section-title">Liên kết trực tiếp 13 Exercises (LAB04)</h2>
+
+        <div class="groups-grid">
+          <!-- Nhóm 1 -->
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 1: Phương pháp nhúng CSS</h3>
+              <span class="badge">Exercise 4.1 – 4.3</span>
+            </div>
+            <p class="group-desc">Phân biệt Inline styles, Embedded style sheets và tách file External style sheets.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX1/lab04-exercise01.html" target="_blank">Ex 4.1 · Inline</a>
+              <a class="ex-btn" href="LAB04/EX2/lab04-exercise02.html" target="_blank">Ex 4.2 · Embedded</a>
+              <a class="ex-btn" href="LAB04/EX3/lab04-exercise03.html" target="_blank">Ex 4.3 · External</a>
+            </div>
+          </article>
+
+          <!-- Nhóm 2 -->
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 2: Bộ chọn CSS Selectors</h3>
+              <span class="badge">Exercise 4.4 – 4.7</span>
+            </div>
+            <p class="group-desc">Chọn phần tử theo thẻ, class, id, thuộc tính, trạng thái pseudo-class và quan hệ phân cấp.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX4/lab04-exercise04.html" target="_blank">Ex 4.4 · ID & Class</a>
+              <a class="ex-btn" href="LAB04/EX5/lab04-exercise05.html" target="_blank">Ex 4.5 · Attribute</a>
+              <a class="ex-btn" href="LAB04/EX6/lab04-exercise06.html" target="_blank">Ex 4.6 · Pseudo & List</a>
+              <a class="ex-btn" href="LAB04/EX7/lab04-exercise07.html" target="_blank">Ex 4.7 · Contextual</a>
+            </div>
+          </article>
+
+          <!-- Nhóm 3 -->
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 3: Cascade, Box Model & Nền</h3>
+              <span class="badge">Exercise 4.8 – 4.10</span>
+            </div>
+            <p class="group-desc">Độ ưu tiên Specificity, CSS Reset, mô hình hộp margin/border/padding và kỹ thuật CSS Sprite.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX8/lab04-exercise08.html" target="_blank">Ex 4.8 · Cascade</a>
+              <a class="ex-btn" href="LAB04/EX9/lab04-exercise09.html" target="_blank">Ex 4.9 · Box Model</a>
+              <a class="ex-btn" href="LAB04/EX10/lab04-exercise10.html" target="_blank">Ex 4.10 · Sprite BG</a>
+            </div>
+          </article>
+
+          <!-- Nhóm 4 -->
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 4: Kiểu chữ & Đoạn văn</h3>
+              <span class="badge">Exercise 4.11 – 4.13</span>
+            </div>
+            <p class="group-desc">Đơn vị kích thước tương đối rem/px, nhúng Google Fonts và căn chỉnh văn bản, đổ bóng chữ.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX11/lab04-exercise11.html" target="_blank">Ex 4.11 · Font Sizes</a>
+              <a class="ex-btn" href="LAB04/EX12/lab04-exercise12.html" target="_blank">Ex 4.12 · Web Fonts</a>
+              <a class="ex-btn" href="LAB04/EX13/lab04-exercise13.html" target="_blank">Ex 4.13 · Paragraphs</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4.4 Những kiến thức và kỹ năng đã học được -->
+      <section id="kien-thuc">
+        <p class="section-label">Tổng hợp kỹ năng</p>
+        <h2 class="section-title">Kiến thức và kỹ năng đạt được</h2>
+        <div class="knowledge-grid">
+          <div class="k-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>Tổ chức & Nhúng CSS</h3>
+            <p>Biết cách tách mã CSS ra file độc lập (External) để tái sử dụng cho nhiều trang thay vì viết lặp lại inline trên từng thẻ HTML.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-crosshairs"></i>
+            <h3>Bộ chọn chính xác</h3>
+            <p>Kết hợp linh hoạt giữa class, id, thuộc tính và quan hệ cha-con để định dạng đúng vùng giao diện mà không làm ảnh hưởng thành phần khác.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>Cascade & Specificity</h3>
+            <p>Hiểu cơ chế tính điểm ưu tiên của trình duyệt giữa Inline, ID, Class và thứ tự viết code để xử lý xung đột định dạng nhanh chóng.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-vector-square"></i>
+            <h3>Làm chủ CSS Box Model</h3>
+            <p>Kiểm soát chặt chẽ khoảng thở bên trong (padding), khung viền (border) và khoảng cách bên ngoài (margin) sau khi xóa mặc định trình duyệt.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-icons"></i>
+            <h3>Xử lý nền & CSS Sprite</h3>
+            <p>Biết cách tối ưu tốc độ tải trang bằng việc gom nhiều biểu tượng vào một ảnh chung và cắt hiển thị bằng tọa độ âm <code>background-position</code>.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-font"></i>
+            <h3>Typography hiện đại</h3>
+            <p>Sử dụng đơn vị <code>rem</code> kết hợp Google Fonts và giãn dòng hợp lý giúp nội dung văn bản sắc nét, dễ đọc trên mọi kích cỡ màn hình.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4.5 Tự đánh giá sau khi hoàn thành -->
+      <section id="danh-gia">
+        <div class="eval-card">
+          <span class="section-label eval-label">Tự đánh giá sau khi hoàn thành</span>
+          <h2>Đúc kết & Ứng dụng vào Thương mại điện tử</h2>
+          <p>
+            Qua Lab 04, kỹ thuật quan trọng nhất mình nắm được là tư duy kiểm soát bố cục bằng <strong>CSS Box Model</strong> và độ ưu tiên <strong>Specificity</strong>. Bài tập thử thách nhưng thú vị nhất là <strong>Exercise 4.10</strong> về <em>CSS Sprite</em>, vì đòi hỏi tính toán chính xác tọa độ âm để cắt đúng biểu tượng từ ảnh ghép chung. Trong thực tế xây dựng website thương mại điện tử như dự án cửa hàng trực tuyến, các kiến thức này giúp mình thiết kế thẻ sản phẩm đồng đều, tạo hiệu ứng <code>:hover</code> nổi bật cho nút mua hàng, xây dựng thanh menu điều hướng trực quan và phân cấp kiểu chữ rõ ràng giữa tên sản phẩm, giá bán với mô tả chi tiết. Thời gian tới, mình sẽ rèn luyện thêm CSS Flexbox và Grid để tối ưu bố cục đa cột chuyên nghiệp hơn.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="lab04-footer">
+      <p>© 2026 Nguyễn Thành Huy — Bài thực hành CSS Cơ Bản (Lab 04) · Đại học Kinh tế TP.HCM (UEH)</p>
+    </footer>
+  </div>
+
   <style>
     .skill-tag { display: inline-flex; border: 1px solid #e8e7e4; border-radius: 9999px; background: #fff; padding: .55rem .85rem; font-size: .8rem; font-weight: 600; color: #555b64; transition: border-color .2s, color .2s, background .2s; }
     .skill-tag:hover { border-color: #f7c59f; background: #fff5eb; color: #df6416; }
     .tool-tag { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid #e8e7e4; border-radius: .75rem; background: #fff; padding: .65rem .85rem; font-size: .8rem; font-weight: 700; color: #343942; transition: border-color .2s, transform .2s; }
     .tool-tag:hover { transform: translateY(-2px); border-color: #f7c59f; }
+
+    /* Giao diện bảo vệ cho phần Lab 04 bên dưới */
+    .lab04-wrapper { background: #f8fafc; border-top: 2px solid #ffead5; margin-top: 2rem; }
+    .lab04-header { background: #ffffff; border-bottom: 1px solid rgba(32,36,43,.08); padding: 1.1rem 1.5rem; }
+    .lab04-wrapper .nav-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
+    .lab04-wrapper .brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 800; color: #20242b; text-decoration: none; }
+    .lab04-wrapper .brand-badge { display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .65rem; background: #20242b; color: #fff; font-weight: 800; }
+    .lab04-wrapper .brand-badge .dot { color: #fb923c; }
+    .lab04-wrapper .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: .9rem; font-weight: 600; color: #6d727c; }
+    .lab04-wrapper .nav-links a:hover { color: #df6416; }
+    .lab04-wrapper .nav-back { background: #20242b; color: #fff !important; padding: .5rem 1rem; border-radius: .65rem; }
+
+    .lab04-main { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 3.5rem; }
+    .lab04-hero-grid { display: grid; grid-template-columns: 320px 1fr; gap: 1.75rem; align-items: start; }
+    @media (max-width: 860px) { .lab04-hero-grid { grid-template-columns: 1fr; } }
+
+    .lab04-wrapper .card { background: #ffffff; border: 1px solid rgba(32,36,43,.08); border-radius: 1.5rem; padding: 1.75rem; box-shadow: 0 10px 35px rgba(32,36,43,.05); }
+    .lab04-wrapper .profile-card { text-align: center; }
+    .lab04-wrapper .avatar { width: 112px; height: 112px; border-radius: 9999px; object-fit: cover; margin: 0 auto 1rem; border: 4px solid #ffead5; }
+    .lab04-wrapper .profile-name { font-size: 1.35rem; font-weight: 800; color: #20242b; }
+    .lab04-wrapper .profile-sub { font-size: .9rem; color: #6d727c; margin-top: .25rem; }
+    .lab04-wrapper .profile-meta { text-align: left; margin: 1.25rem 0; padding-top: 1rem; border-top: 1px solid rgba(32,36,43,.07); display: flex; flex-direction: column; gap: .6rem; font-size: .9rem; }
+    .lab04-wrapper .btn-github { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; background: #20242b; color: #fff; font-weight: 700; font-size: .875rem; padding: .75rem 1rem; border-radius: .85rem; transition: background .2s; }
+    .lab04-wrapper .btn-github:hover { background: #df6416; }
+
+    .lab04-wrapper .section-label { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #df6416; }
+    .lab04-wrapper .intro-card h1 { font-size: 2rem; font-weight: 800; color: #20242b; margin: .5rem 0 1rem; }
+    .lab04-wrapper .intro-card p { color: #555b64; line-height: 1.75; margin-bottom: 1rem; }
+    .lab04-wrapper .highlight-box { background: #fff5eb; border-left: 4px solid #f47721; padding: 1rem 1.25rem; border-radius: .75rem; font-size: .925rem; color: #20242b; }
+
+    .lab04-wrapper .section-title { font-size: 1.75rem; font-weight: 800; color: #20242b; margin: .35rem 0 1.5rem; }
+    .lab04-wrapper .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
+    .lab04-wrapper .group-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
+    .lab04-wrapper .group-header h3 { font-size: 1.05rem; font-weight: 800; color: #20242b; }
+    .lab04-wrapper .badge { background: #ffead5; color: #df6416; font-size: .72rem; font-weight: 700; padding: .25rem .65rem; border-radius: 9999px; white-space: nowrap; }
+    .lab04-wrapper .group-desc { font-size: .875rem; color: #6d727c; line-height: 1.6; margin-bottom: 1.15rem; }
+    .lab04-wrapper .ex-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .lab04-wrapper .ex-btn { display: inline-flex; align-items: center; background: #fffaf5; border: 1px solid #f7c59f; color: #df6416; font-size: .8rem; font-weight: 700; padding: .45rem .8rem; border-radius: .65rem; transition: all .2s; }
+    .lab04-wrapper .ex-btn:hover { background: #f47721; color: #fff; border-color: #f47721; }
+
+    .lab04-wrapper .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+    .lab04-wrapper .k-item { background: #ffffff; border: 1px solid rgba(32,36,43,.08); border-radius: 1.25rem; padding: 1.5rem; }
+    .lab04-wrapper .k-item i { font-size: 1.35rem; color: #f47721; margin-bottom: .75rem; }
+    .lab04-wrapper .k-item h3 { font-size: 1.05rem; font-weight: 800; color: #20242b; margin-bottom: .4rem; }
+    .lab04-wrapper .k-item p { font-size: .9rem; color: #6d727c; line-height: 1.65; }
+
+    .lab04-wrapper .eval-card { background: #20242b; color: #ffffff; border-radius: 1.75rem; padding: 2.25rem; }
+    .lab04-wrapper .eval-label { color: #fb923c !important; }
+    .lab04-wrapper .eval-card h2 { font-size: 1.65rem; font-weight: 800; margin: .5rem 0 1rem; }
+    .lab04-wrapper .eval-card p { color: rgba(255,255,255,.78); line-height: 1.8; }
+    .lab04-footer { text-align: center; padding: 1.75rem 1rem; font-size: .875rem; color: #6d727c; border-top: 1px solid rgba(32,36,43,.08); background: #ffffff; }
   </style>
   <script>
     const menuToggle = document.getElementById("menu-toggle");
@@ -526,7 +750,6 @@
       const particles = [];
       let maxDrops = window.innerWidth < 640 ? 10 : 18;
 
-      // Paste a direct audio-file URL here if you also want optional background music.
       const BACKGROUND_MUSIC_URL = "";
       const BACKGROUND_MUSIC_VOLUME = 0.18;
 
@@ -883,189 +1106,5 @@
       }, { passive: true });
     })();
   </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab 04: CSS Cơ Bản | Nguyễn Thành Huy</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="CSS/style.css">
-</head>
-<body>
-
-  <header>
-    <div class="nav-container">
-      <a href="../index.html" class="brand">
-        <span class="brand-badge">H<span class="dot">.</span></span>
-        <span>CSS CƠ BẢN — LAB 04</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#thong-tin">Thông tin</a>
-        <a href="#bai-tap">13 Exercises</a>
-        <a href="#kien-thuc">Kiến thức</a>
-        <a href="#danh-gia">Tự đánh giá</a>
-        <a href="../index.html" class="nav-back">← Portfolio chính</a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- 4.1 Thông tin cá nhân & 4.2 Giới thiệu -->
-    <section id="thong-tin" class="hero-grid">
-      <aside class="card profile-card">
-        <img src="images/2.jpg" alt="Ảnh đại diện Nguyễn Thành Huy" class="avatar"
-             onerror="this.src='https://ui-avatars.com/api/?name=Nguyen+Thanh+Huy&background=f47721&color=fff&size=200'">
-        <h2 class="profile-name">Nguyễn Thành Huy</h2>
-        <p class="profile-sub">Sinh viên Thương mại điện tử — UEH</p>
-        <ul class="profile-meta">
-          <li><strong>MSSV:</strong> <span>89244020058</span></li>
-          <li><strong>Lớp HP:</strong> <span>Phát triển ứng dụng TMĐT</span></li>
-          <li><strong>Học phần:</strong> <span>Chương 3 – Lab 04</span></li>
-        </ul>
-        <a href="https://github.com/Huy462000" target="_blank" rel="noopener noreferrer" class="btn-github">
-          <i class="fa-brands fa-github"></i> GitHub: Huy462000
-        </a>
-      </aside>
-
-      <div class="card intro-card">
-        <span class="section-label">Giới thiệu bài thực hành</span>
-        <h1>Lab 04: Introduction to CSS</h1>
-        <p>
-          Bài thực hành tập trung làm chủ ngôn ngữ định kiểu <strong>CSS (Cascading Style Sheets)</strong> để tách biệt hoàn toàn phần cấu trúc nội dung (HTML) khỏi phần trình bày thẩm mỹ trên trang web.
-        </p>
-        <p>
-          Trong phát triển website hiện đại, CSS giữ vai trò quyết định đến bố cục thị giác, hệ thống màu sắc, kiểu chữ, tính tương thích trên đa thiết bị (Responsive) và nâng cao trải nghiệm tương tác của người dùng ngay từ giây đầu tiên truy cập.
-        </p>
-        <div class="highlight-box">
-          <strong>Phạm vi hoàn thành:</strong> Đầy đủ 13 bài thực hành (Exercise 4.1 – 4.13), bao gồm file <code>lab04-exercise02.html</code> được xây dựng bổ sung từ Exercise 4.1 theo đúng hướng dẫn.
-        </div>
-      </div>
-    </section>
-
-    <!-- 4.3 Danh sách và liên kết đến các Exercise -->
-    <section id="bai-tap">
-      <p class="section-label">Danh mục thực hành</p>
-      <h2 class="section-title">Liên kết trực tiếp 13 Exercises (LAB04)</h2>
-
-      <div class="groups-grid">
-        <!-- Nhóm 1 -->
-        <article class="card">
-          <div class="group-header">
-            <h3>Nhóm 1: Phương pháp nhúng CSS</h3>
-            <span class="badge">Exercise 4.1 – 4.3</span>
-          </div>
-          <p class="group-desc">Phân biệt Inline styles, Embedded style sheets và tách file External style sheets.</p>
-          <div class="ex-list">
-            <a class="ex-btn" href="LAB04/EX1/lab04-exercise01.html" target="_blank">Ex 4.1 · Inline</a>
-            <a class="ex-btn" href="LAB04/EX2/lab04-exercise02.html" target="_blank">Ex 4.2 · Embedded</a>
-            <a class="ex-btn" href="LAB04/EX3/lab04-exercise03.html" target="_blank">Ex 4.3 · External</a>
-          </div>
-        </article>
-
-        <!-- Nhóm 2 -->
-        <article class="card">
-          <div class="group-header">
-            <h3>Nhóm 2: Bộ chọn CSS Selectors</h3>
-            <span class="badge">Exercise 4.4 – 4.7</span>
-          </div>
-          <p class="group-desc">Chọn phần tử theo thẻ, class, id, thuộc tính, trạng thái pseudo-class và quan hệ phân cấp.</p>
-          <div class="ex-list">
-            <a class="ex-btn" href="LAB04/EX4/lab04-exercise04.html" target="_blank">Ex 4.4 · ID & Class</a>
-            <a class="ex-btn" href="LAB04/EX5/lab04-exercise05.html" target="_blank">Ex 4.5 · Attribute</a>
-            <a class="ex-btn" href="LAB04/EX6/lab04-exercise06.html" target="_blank">Ex 4.6 · Pseudo & List</a>
-            <a class="ex-btn" href="LAB04/EX7/lab04-exercise07.html" target="_blank">Ex 4.7 · Contextual</a>
-          </div>
-        </article>
-
-        <!-- Nhóm 3 -->
-        <article class="card">
-          <div class="group-header">
-            <h3>Nhóm 3: Cascade, Box Model & Nền</h3>
-            <span class="badge">Exercise 4.8 – 4.10</span>
-          </div>
-          <p class="group-desc">Độ ưu tiên Specificity, CSS Reset, mô hình hộp margin/border/padding và kỹ thuật CSS Sprite.</p>
-          <div class="ex-list">
-            <a class="ex-btn" href="LAB04/EX8/lab04-exercise08.html" target="_blank">Ex 4.8 · Cascade</a>
-            <a class="ex-btn" href="LAB04/EX9/lab04-exercise09.html" target="_blank">Ex 4.9 · Box Model</a>
-            <a class="ex-btn" href="LAB04/EX10/lab04-exercise10.html" target="_blank">Ex 4.10 · Sprite BG</a>
-          </div>
-        </article>
-
-        <!-- Nhóm 4 -->
-        <article class="card">
-          <div class="group-header">
-            <h3>Nhóm 4: Kiểu chữ & Đoạn văn</h3>
-            <span class="badge">Exercise 4.11 – 4.13</span>
-          </div>
-          <p class="group-desc">Đơn vị kích thước tương đối rem/px, nhúng Google Fonts và căn chỉnh văn bản, đổ bóng chữ.</p>
-          <div class="ex-list">
-            <a class="ex-btn" href="LAB04/EX11/lab04-exercise11.html" target="_blank">Ex 4.11 · Font Sizes</a>
-            <a class="ex-btn" href="LAB04/EX12/lab04-exercise12.html" target="_blank">Ex 4.12 · Web Fonts</a>
-            <a class="ex-btn" href="LAB04/EX13/lab04-exercise13.html" target="_blank">Ex 4.13 · Paragraphs</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 4.4 Những kiến thức và kỹ năng đã học được -->
-    <section id="kien-thuc">
-      <p class="section-label">Tổng hợp kỹ năng</p>
-      <h2 class="section-title">Kiến thức và kỹ năng đạt được</h2>
-      <div class="knowledge-grid">
-        <div class="k-item">
-          <i class="fa-solid fa-layer-group"></i>
-          <h3>Tổ chức & Nhúng CSS</h3>
-          <p>Biết cách tách mã CSS ra file độc lập (External) để tái sử dụng cho nhiều trang thay vì viết lặp lại inline trên từng thẻ HTML.</p>
-        </div>
-        <div class="k-item">
-          <i class="fa-solid fa-crosshairs"></i>
-          <h3>Bộ chọn chính xác</h3>
-          <p>Kết hợp linh hoạt giữa class, id, thuộc tính và quan hệ cha-con để định dạng đúng vùng giao diện mà không làm ảnh hưởng thành phần khác.</p>
-        </div>
-        <div class="k-item">
-          <i class="fa-solid fa-scale-balanced"></i>
-          <h3>Cascade & Specificity</h3>
-          <p>Hiểu cơ chế tính điểm ưu tiên của trình duyệt giữa Inline, ID, Class và thứ tự viết code để xử lý xung đột định dạng nhanh chóng.</p>
-        </div>
-        <div class="k-item">
-          <i class="fa-solid fa-vector-square"></i>
-          <h3>Làm chủ CSS Box Model</h3>
-          <p>Kiểm soát chặt chẽ khoảng thở bên trong (padding), khung viền (border) và khoảng cách bên ngoài (margin) sau khi xóa mặc định trình duyệt.</p>
-        </div>
-        <div class="k-item">
-          <i class="fa-solid fa-icons"></i>
-          <h3>Xử lý nền & CSS Sprite</h3>
-          <p>Biết cách tối ưu tốc độ tải trang bằng việc gom nhiều biểu tượng vào một ảnh chung và cắt hiển thị bằng tọa độ âm <code>background-position</code>.</p>
-        </div>
-        <div class="k-item">
-          <i class="fa-solid fa-font"></i>
-          <h3>Typography hiện đại</h3>
-          <p>Sử dụng đơn vị <code>rem</code> kết hợp Google Fonts và giãn dòng hợp lý giúp nội dung văn bản sắc nét, dễ đọc trên mọi kích cỡ màn hình.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4.5 Tự đánh giá sau khi hoàn thành -->
-    <section id="danh-gia">
-      <div class="eval-card">
-        <span class="section-label eval-label">Tự đánh giá sau khi hoàn thành</span>
-        <h2>Đúc kết & Ứng dụng vào Thương mại điện tử</h2>
-        <p>
-          Qua Lab 04, kỹ thuật quan trọng nhất mình nắm được là tư duy kiểm soát bố cục bằng <strong>CSS Box Model</strong> và độ ưu tiên <strong>Specificity</strong>. Bài tập thử thách nhưng thú vị nhất là <strong>Exercise 4.10</strong> về <em>CSS Sprite</em>, vì đòi hỏi tính toán chính xác tọa độ âm để cắt đúng biểu tượng từ ảnh ghép chung. Trong thực tế xây dựng website thương mại điện tử như dự án cửa hàng trực tuyến, các kiến thức này giúp mình thiết kế thẻ sản phẩm đồng đều, tạo hiệu ứng <code>:hover</code> nổi bật cho nút mua hàng, xây dựng thanh menu điều hướng trực quan và phân cấp kiểu chữ rõ ràng giữa tên sản phẩm, giá bán với mô tả chi tiết. Thời gian tới, mình sẽ rèn luyện thêm CSS Flexbox và Grid để tối ưu bố cục đa cột chuyên nghiệp hơn.
-        </p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 Nguyễn Thành Huy — Bài thực hành CSS Cơ Bản (Lab 04) · Đại học Kinh tế TP.HCM (UEH)</p>
-  </footer>
-
 </body>
 </html>
