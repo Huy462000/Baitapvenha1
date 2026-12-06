@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Labs - Thực hành Phát triển Ứng dụng TMĐT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- 3.1 THÔNG TIN CÁ NHÂN -->
+    <section class="card profile">
+      <!-- Thay đường dẫn ảnh đại diện của bạn vào thuộc tính src bên dưới -->
+      <img src="images/avatar.jpg" alt="Ảnh đại diện sinh viên" class="avatar" onerror="this.src='https://via.placeholder.com/110?text=Avatar'">
+      <div class="profile-info">
+        <h1>Nguyễn Thành Huy</h1>
+        <p><strong>Mã số sinh viên:</strong> [Điền MSSV của bạn]</p>
+        <p><strong>Lớp học phần:</strong> Phát triển ứng dụng Thương mại điện tử</p>
+        <p><strong>GitHub cá nhân:</strong> <a href="https://github.com/[username-cua-ban]" target="_blank">https://github.com/[username-cua-ban]</a></p>
+      </div>
+    </section>
+
+    <!-- 3.2 GIỚI THIỆU VỀ BÀI THỰC HÀNH -->
+    <section class="card">
+      <h2>1. Giới thiệu về bài thực hành</h2>
+      <p>
+        Bộ bài thực hành gồm 03 bài Lab (Lab 08, Lab 09 và Lab 10) được thực hiện nhằm rèn luyện tư duy lập trình phía Client và làm chủ ngôn ngữ JavaScript trong phát triển website hiện đại. Nếu HTML xây dựng khung nội dung và CSS đảm nhiệm phần trình bày giao diện, thì JavaScript đóng vai trò cốt lõi giúp trang web trở nên sống động: xử lý logic nghiệp vụ, tương tác trực tiếp với hành động của người dùng, kiểm tra tính hợp lệ của dữ liệu biểu mẫu và kết nối dữ liệu bất đồng bộ với máy chủ mà không cần tải lại trang.
+      </p>
+    </section>
+
+    <!-- 3.3 DANH SÁCH VÀ LIÊN KẾT ĐẾN CÁC BÀI LAB -->
+    <section class="card">
+      <h2>2. Danh sách bài thực hành JavaScript</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Bài Lab</th>
+            <th>Chủ đề nội dung</th>
+            <th>Truy cập bài làm</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lab 08</strong></td>
+            <td>JavaScript 1: Language Foundations (Nền tảng ngôn ngữ JS)</td>
+            <td><a href="Lab08/index.html" class="btn-link">Xem Lab 08</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lab 09</strong></td>
+            <td>JavaScript 2: DOM and Events (Thao tác DOM &amp; Sự kiện)</td>
+            <td><a href="Lab09/index.html" class="btn-link">Xem Lab 09</a></td>
+          </tr>
+          <tr>
+            <td><strong>Lab 10</strong></td>
+            <td>JavaScript 3: jQuery (Thư viện jQuery, Hiệu ứng &amp; AJAX)</td>
+            <td><a href="Lab10/index.html" class="btn-link">Xem Lab 10</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 3.4 NHỮNG KIẾN THỨC VÀ KỸ NĂNG ĐÃ HỌC ĐƯỢC -->
+    <section class="card">
+      <h2>3. Những kiến thức và kỹ năng đã học được</h2>
+      
+      <div class="lab-skill">
+        <h3>Lab 08 – Nền tảng ngôn ngữ JavaScript</h3>
+        <ul>
+          <li>Nắm vững cách nhúng mã JavaScript vào tài liệu HTML và sử dụng thành thạo công cụ Browser Console để kiểm thử, theo dõi giá trị biến trong quá trình chạy.</li>
+          <li>Vận dụng linh hoạt khai báo biến, câu lệnh điều kiện, vòng lặp cùng các đối tượng tích hợp sẵn như <code>String</code>, <code>Date</code>, <code>Array</code> và <code>Object</code> để tổ chức dữ liệu có cấu trúc.</li>
+          <li>Biết cách đóng gói các đoạn mã xử lý thành từng hàm (function) độc lập giúp mã nguồn gọn gàng và dễ tái sử dụng.</li>
+        </ul>
+      </div>
+
+      <div class="lab-skill">
+        <h3>Lab 09 – Thao tác cây DOM và Xử lý sự kiện</h3>
+        <ul>
+          <li>Hiểu rõ cấu trúc cây DOM để truy xuất chính xác phần tử bằng các phương thức chọn thẻ, duyệt quan hệ cha – con – anh em và thay đổi nội dung, thuộc tính cũng như giao diện động.</li>
+          <li>Thành thạo việc tạo mới, chèn thêm hoặc loại bỏ các thẻ HTML trực tiếp bằng JavaScript mà không cần viết cứng trong file HTML ban đầu.</li>
+          <li>Làm chủ cơ chế lắng nghe sự kiện (<code>click</code>, <code>mouseover</code>, <code>focus</code>, <code>blur</code>, <code>submit</code>), kiểm tra dữ liệu đầu vào trên Form và biết cách đặt Breakpoint trong DevTools để gỡ lỗi.</li>
+        </ul>
+      </div>
+
+      <div class="lab-skill">
+        <h3>Lab 10 – Thư viện jQuery và Kết nối dữ liệu bất đồng bộ</h3>
+        <ul>
+          <li>Biết cách tích hợp thư viện jQuery kèm giải pháp dự phòng (fallback) cục bộ và sử dụng bộ chọn CSS ngắn gọn để thao tác hàng loạt phần tử chỉ với vài dòng lệnh.</li>
+          <li>Xây dựng được các hiệu ứng chuyển động mượt mà (<code>fade</code>, <code>slide</code>, <code>animate</code>) và popup xem trước hình ảnh theo tọa độ chuột.</li>
+          <li>Hiểu quy trình gửi yêu cầu GET bất đồng bộ tới Web Service để nhận dữ liệu JSON và xử lý các trạng thái phản hồi thông qua <code>jqXHR</code> (<code>.done()</code>, <code>.fail()</code>, <code>.always()</code>).</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3.5 TỰ ĐÁNH GIÁ SAU KHI HOÀN THÀNH -->
+    <section class="card">
+      <h2>4. Tự đánh giá sau khi hoàn thành</h2>
+      <div class="reflection">
+        Qua quá trình hoàn thành ba bài thực hành JavaScript, kỹ thuật tâm đắc nhất mà tôi nắm bắt được là khả năng kết hợp giữa thao tác cây DOM, bắt sự kiện người dùng và gửi yêu cầu bất đồng bộ qua jQuery để cập nhật giao diện theo thời gian thực. Trong đó, Lab 09 và Lab 10 mang lại nhiều giá trị thực tiễn nhất nhưng cũng đòi hỏi sự tỉ mỉ cao khi xử lý đường dẫn tài nguyên và gỡ lỗi sự kiện bằng DevTools. Những kiến thức này hoàn toàn có thể vận dụng ngay vào việc xây dựng các tính năng thiết yếu cho website thương mại điện tử như kiểm tra hợp lệ biểu mẫu đăng ký, hiệu ứng xem trước sản phẩm, giỏ hàng động hay tải danh sách dữ liệu từ API. Thời gian tới, tôi cần tiếp tục rèn luyện thêm kỹ năng tổ chức mã nguồn sạch và tìm hiểu sâu hơn về JavaScript hiện đại (ES6+) cùng chuẩn Fetch API.
+      </div>
+    </section>
+
+    <footer>
+      &copy; 2026 - Bài tập cá nhân Chương 4: JavaScript
+    </footer>
+
+  </div>
+</body>
+</html>

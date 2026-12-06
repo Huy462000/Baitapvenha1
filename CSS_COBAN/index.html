@@ -10,12 +10,12 @@
   <meta property="og:title" content="Nguyễn Thành Huy — E-commerce Executive">
   <meta property="og:description" content="Tối ưu sản phẩm, nội dung và trải nghiệm mua sắm trực tuyến. Khám phá kinh nghiệm và dự án Homie Candle của Nguyễn Thành Huy.">
   <meta property="og:locale" content="vi_VN">
-  <title>Nguyễn Thành Huy | E-commerce Executive Portfolio & Lab 04</title>
+  <title>Nguyễn Thành Huy | E-commerce Executive Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <link rel="stylesheet" href="CSS/style.css">
+  <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -44,7 +44,7 @@
     body { font-family: "DM Sans", sans-serif; }
     h1, h2, h3, .font-display { font-family: "Manrope", sans-serif; }
     ::selection { background: #ffead5; color: #20242b; }
-    .hero-grid {
+    .hero-grid-bg {
       background-image: linear-gradient(rgba(32,36,43,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(32,36,43,.035) 1px, transparent 1px);
       background-size: 34px 34px;
       mask-image: linear-gradient(to bottom, black, transparent 88%);
@@ -126,6 +126,13 @@
       .reveal { opacity: 1; transform: none; }
       #tribute-modal[open] { animation: none; }
     }
+    .skill-tag { display: inline-flex; border: 1px solid #e8e7e4; border-radius: 9999px; background: #fff; padding: .55rem .85rem; font-size: .8rem; font-weight: 600; color: #555b64; transition: border-color .2s, color .2s, background .2s; }
+    .skill-tag:hover { border-color: #f7c59f; background: #fff5eb; color: #df6416; }
+    .tool-tag { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid #e8e7e4; border-radius: .75rem; background: #fff; padding: .65rem .85rem; font-size: .8rem; font-weight: 700; color: #343942; transition: border-color .2s, transform .2s; }
+    .tool-tag:hover { transform: translateY(-2px); border-color: #f7c59f; }
+    /* Override để không xung đột Tailwind */
+    .labs-wrapper { max-width: 1100px; margin: 0 auto; padding: 48px 20px 60px; }
+    .labs-divider { border-top: 2px dashed rgba(244, 119, 33, 0.25); margin: 40px 0 56px; }
   </style>
 </head>
 <body class="bg-paper text-ink antialiased">
@@ -139,12 +146,13 @@
       <button id="menu-toggle" class="grid h-10 w-10 place-items-center rounded-xl border border-black/10 text-lg md:hidden" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Mở menu">
         <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </button>
-      <div id="nav-links" class="absolute left-0 right-0 top-full hidden flex-col gap-1 border-b border-black/[.06] bg-paper px-5 py-4 shadow-card md:static md:flex md:flex-row md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
+      <div id="nav-links" class="absolute left-0 right-0 top-full hidden flex-col gap-1 border-b border-black/[.06] bg-paper px-5 py-4 shadow-card md:static md:flex md:flex-row md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0 md:shadow-none">
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#about">Giới thiệu</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#experience">Kinh nghiệm</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#skills">Kỹ năng</a>
         <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-muted transition hover:text-orange-600 md:p-0" href="#project">Dự án</a>
-        <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-orange-600 transition hover:text-orange-700 md:p-0" href="#lab04-section">Lab 04 CSS</a>
+        <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-orange-600 transition hover:text-orange-500 md:p-0" href="#lab-04-section">Lab 04</a>
+        <a class="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-orange-600 transition hover:text-orange-500 md:p-0" href="#js-labs-section">Lab 08–10</a>
         <a href="#contact" class="mt-2 inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600 md:mt-0">
           Kết nối <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
         </a>
@@ -152,9 +160,10 @@
     </nav>
   </header>
 
-  <main id="main">
-    <section id="home" class="relative isolate overflow-hidden">
-      <div class="hero-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <main id="main" style="max-width: none; padding: 0;">
+    <!-- ==================== PHẦN 1: CV PORTFOLIO CÁ NHÂN ==================== -->
+    <section id="home" class="relative isolate overflow-hidden" style="margin-bottom: 0;">
+      <div class="hero-grid-bg absolute inset-0 -z-10" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -right-36 top-12 -z-10 h-96 w-96 rounded-full bg-orange-100/70 blur-3xl" aria-hidden="true"></div>
       <div class="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:grid-cols-[1.15fr_.85fr] lg:gap-20 lg:py-28">
         <div class="reveal">
@@ -177,8 +186,8 @@
             <a href="#project" class="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-500/20 transition hover:-translate-y-0.5 hover:bg-orange-600">
               Khám phá dự án <i class="fa-solid fa-arrow-down text-xs" aria-hidden="true"></i>
             </a>
-            <a href="#lab04-section" class="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/80 px-6 py-3.5 text-sm font-bold transition hover:border-orange-300 hover:text-orange-600">
-              Xem bài Lab 04 CSS <i class="fa-solid fa-code text-xs" aria-hidden="true"></i>
+            <a href="#js-labs-section" class="inline-flex items-center justify-center gap-2 rounded-xl border border-black/10 bg-white/80 px-6 py-3.5 text-sm font-bold transition hover:border-orange-300 hover:text-orange-600">
+              Xem bài thực hành JS <i class="fa-solid fa-code text-xs" aria-hidden="true"></i>
             </a>
           </div>
           <div class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm font-medium text-muted">
@@ -224,7 +233,7 @@
       </div>
     </section>
 
-    <section id="about" class="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section id="about" class="scroll-mt-24 bg-white py-20 sm:py-24" style="margin-bottom: 0;">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.8fr_1.2fr] lg:gap-24">
         <div class="reveal">
           <p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-600">01 / VỀ MÌNH</p>
@@ -261,7 +270,7 @@
       </div>
     </section>
 
-    <section id="experience" class="scroll-mt-24 py-20 sm:py-24">
+    <section id="experience" class="scroll-mt-24 py-20 sm:py-24" style="margin-bottom: 0;">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mb-12 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div class="reveal"><p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-600">02 / HÀNH TRÌNH</p><h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight sm:text-4xl">Kinh nghiệm thực tế</h2></div>
@@ -307,7 +316,7 @@
       </div>
     </section>
 
-    <section id="skills" class="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section id="skills" class="scroll-mt-24 bg-white py-20 sm:py-24" style="margin-bottom: 0;">
       <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:gap-24">
         <div class="reveal">
           <p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-600">03 / BỘ CÔNG CỤ</p>
@@ -335,7 +344,7 @@
       </div>
     </section>
 
-    <section id="project" class="scroll-mt-24 py-20 sm:py-24">
+    <section id="project" class="scroll-mt-24 py-20 sm:py-24" style="margin-bottom: 0;">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mb-10 reveal">
           <p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-600">04 / DỰ ÁN NỔI BẬT</p>
@@ -365,7 +374,7 @@
               <li class="flex gap-3 text-sm leading-6 text-white/80"><i class="fa-solid fa-check mt-1 text-orange-400" aria-hidden="true"></i><span>Chương trình theo dịp như Halloween, 20/10; blog hướng dẫn và review hỗ trợ SEO.</span></li>
               <li class="flex gap-3 text-sm leading-6 text-white/80"><i class="fa-solid fa-check mt-1 text-orange-400" aria-hidden="true"></i><span>Kết nối Facebook, Instagram và Google Site Kit.</span></li>
             </ul>
-            <a href="https://homiecandle.id.vn" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600">
+            <a href="https://homiecandle.id.vn/" target="_blank" rel="noopener noreferrer" class="mt-8 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600">
               Ghé thăm Homie Candle <i class="fa-solid fa-arrow-up-right-from-square text-xs" aria-hidden="true"></i>
             </a>
             <p class="mt-3 text-xs text-white/40">Website dự án cá nhân — mở trong tab mới</p>
@@ -374,7 +383,7 @@
       </div>
     </section>
 
-    <section id="contact" class="scroll-mt-24 bg-white py-20 sm:py-24">
+    <section id="contact" class="scroll-mt-24 bg-white py-20 sm:py-24" style="margin-bottom: 0;">
       <div class="mx-auto max-w-7xl px-5 sm:px-8">
         <div class="mb-10 text-center reveal">
           <p class="text-xs font-extrabold uppercase tracking-[.2em] text-orange-600">05 / LIÊN HỆ</p>
@@ -427,6 +436,301 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== PHẦN 2: BÀI THỰC HÀNH LAB 04 (CSS CƠ BẢN) ==================== -->
+    <div id="lab-04-section" class="labs-wrapper scroll-mt-20">
+      <div class="labs-divider"></div>
+
+      <section id="thong-tin" class="hero-grid">
+        <aside class="card profile-card">
+          <img src="images/2.jpg" alt="Ảnh đại diện Nguyễn Thành Huy" class="avatar"
+               onerror="this.src='https://ui-avatars.com/api/?name=Nguyen+Thanh+Huy&background=f47721&color=fff&size=200'">
+          <h2 class="profile-name">Nguyễn Thành Huy</h2>
+          <p class="profile-sub">Sinh viên Thương mại điện tử — UEH</p>
+          <ul class="profile-meta">
+            <li><strong>MSSV:</strong> <span>89244020058</span></li>
+            <li><strong>Lớp HP:</strong> <span>Phát triển ứng dụng TMĐT</span></li>
+            <li><strong>Học phần:</strong> <span>Chương 3 – Lab 04</span></li>
+          </ul>
+          <a href="https://github.com/Huy462000" target="_blank" rel="noopener noreferrer" class="btn-github">
+            <i class="fa-brands fa-github"></i> GitHub: Huy462000
+          </a>
+        </aside>
+
+        <div class="card intro-card">
+          <span class="section-label">Giới thiệu bài thực hành</span>
+          <h1>Lab 04: Introduction to CSS</h1>
+          <p>
+            Bài thực hành tập trung làm chủ ngôn ngữ định kiểu <strong>CSS (Cascading Style Sheets)</strong> để tách biệt hoàn toàn phần cấu trúc nội dung (HTML) khỏi phần trình bày thẩm mỹ trên trang web.
+          </p>
+          <p>
+            Trong phát triển website hiện đại, CSS giữ vai trò quyết định đến bố cục thị giác, hệ thống màu sắc, kiểu chữ, tính tương thích trên đa thiết bị (Responsive) và nâng cao trải nghiệm tương tác của người dùng ngay từ giây đầu tiên truy cập.
+          </p>
+          <div class="highlight-box">
+            <strong>Phạm vi hoàn thành:</strong> Đầy đủ 13 bài thực hành (Exercise 4.1 – 4.13), bao gồm file <code>lab04-exercise02.html</code> được xây dựng bổ sung từ Exercise 4.1 theo đúng hướng dẫn.
+          </div>
+        </div>
+      </section>
+
+      <section id="bai-tap">
+        <p class="section-label">Danh mục thực hành</p>
+        <h2 class="section-title">Liên kết trực tiếp 13 Exercises (LAB04)</h2>
+
+        <div class="groups-grid">
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 1: Phương pháp nhúng CSS</h3>
+              <span class="badge">Exercise 4.1 – 4.3</span>
+            </div>
+            <p class="group-desc">Phân biệt Inline styles, Embedded style sheets và tách file External style sheets.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX1/lab04-exercise01.html" target="_blank">Ex 4.1 · Inline</a>
+              <a class="ex-btn" href="LAB04/EX2/lab04-exercise02.html" target="_blank">Ex 4.2 · Embedded</a>
+              <a class="ex-btn" href="LAB04/EX3/lab04-exercise03.html" target="_blank">Ex 4.3 · External</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 2: Bộ chọn CSS Selectors</h3>
+              <span class="badge">Exercise 4.4 – 4.7</span>
+            </div>
+            <p class="group-desc">Chọn phần tử theo thẻ, class, id, thuộc tính, trạng thái pseudo-class và quan hệ phân cấp.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX4/lab04-exercise04.html" target="_blank">Ex 4.4 · ID &amp; Class</a>
+              <a class="ex-btn" href="LAB04/EX5/lab04-exercise05.html" target="_blank">Ex 4.5 · Attribute</a>
+              <a class="ex-btn" href="LAB04/EX6/lab04-exercise06.html" target="_blank">Ex 4.6 · Pseudo &amp; List</a>
+              <a class="ex-btn" href="LAB04/EX7/lab04-exercise07.html" target="_blank">Ex 4.7 · Contextual</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 3: Cascade, Box Model &amp; Nền</h3>
+              <span class="badge">Exercise 4.8 – 4.10</span>
+            </div>
+            <p class="group-desc">Độ ưu tiên Specificity, CSS Reset, mô hình hộp margin/border/padding và kỹ thuật CSS Sprite.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX8/lab04-exercise08.html" target="_blank">Ex 4.8 · Cascade</a>
+              <a class="ex-btn" href="LAB04/EX9/lab04-exercise09.html" target="_blank">Ex 4.9 · Box Model</a>
+              <a class="ex-btn" href="LAB04/EX10/lab04-exercise10.html" target="_blank">Ex 4.10 · Sprite BG</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="group-header">
+              <h3>Nhóm 4: Kiểu chữ &amp; Đoạn văn</h3>
+              <span class="badge">Exercise 4.11 – 4.13</span>
+            </div>
+            <p class="group-desc">Đơn vị kích thước tương đối rem/px, nhúng Google Fonts và căn chỉnh văn bản, đổ bóng chữ.</p>
+            <div class="ex-list">
+              <a class="ex-btn" href="LAB04/EX11/lab04-exercise11.html" target="_blank">Ex 4.11 · Font Sizes</a>
+              <a class="ex-btn" href="LAB04/EX12/lab04-exercise12.html" target="_blank">Ex 4.12 · Web Fonts</a>
+              <a class="ex-btn" href="LAB04/EX13/lab04-exercise13.html" target="_blank">Ex 4.13 · Paragraphs</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="kien-thuc">
+        <p class="section-label">Tổng hợp kỹ năng</p>
+        <h2 class="section-title">Kiến thức và kỹ năng đạt được (Lab 04)</h2>
+        <div class="knowledge-grid">
+          <div class="k-item">
+            <i class="fa-solid fa-layer-group"></i>
+            <h3>Tổ chức &amp; Nhúng CSS</h3>
+            <p>Biết cách tách mã CSS ra file độc lập (External) để tái sử dụng cho nhiều trang thay vì viết lặp lại inline trên từng thẻ HTML.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-crosshairs"></i>
+            <h3>Bộ chọn chính xác</h3>
+            <p>Kết hợp linh hoạt giữa class, id, thuộc tính và quan hệ cha-con để định dạng đúng vùng giao diện mà không làm ảnh hưởng thành phần khác.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <h3>Cascade &amp; Specificity</h3>
+            <p>Hiểu cơ chế tính điểm ưu tiên của trình duyệt giữa Inline, ID, Class và thứ tự viết code để xử lý xung đột định dạng nhanh chóng.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-vector-square"></i>
+            <h3>Làm chủ CSS Box Model</h3>
+            <p>Kiểm soát chặt chẽ khoảng thở bên trong (padding), khung viền (border) và khoảng cách bên ngoài (margin) sau khi xóa mặc định trình duyệt.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-icons"></i>
+            <h3>Xử lý nền &amp; CSS Sprite</h3>
+            <p>Biết cách tối ưu tốc độ tải trang bằng việc gom nhiều biểu tượng vào một ảnh chung và cắt hiển thị bằng tọa độ âm <code>background-position</code>.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-font"></i>
+            <h3>Typography hiện đại</h3>
+            <p>Sử dụng đơn vị <code>rem</code> kết hợp Google Fonts và giãn dòng hợp lý giúp nội dung văn bản sắc nét, dễ đọc trên mọi kích cỡ màn hình.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="danh-gia">
+        <div class="eval-card">
+          <span class="section-label eval-label">Tự đánh giá sau khi hoàn thành Lab 04</span>
+          <h2>Đúc kết &amp; Ứng dụng vào Thương mại điện tử</h2>
+          <p>
+            Qua Lab 04, kỹ thuật quan trọng nhất mình nắm được là tư duy kiểm soát bố cục bằng <strong>CSS Box Model</strong> và độ ưu tiên <strong>Specificity</strong>. Bài tập thử thách nhưng thú vị nhất là <strong>Exercise 4.10</strong> về <em>CSS Sprite</em>, vì đòi hỏi tính toán chính xác tọa độ âm để cắt đúng biểu tượng từ ảnh ghép chung. Trong thực tế xây dựng website thương mại điện tử như dự án cửa hàng trực tuyến, các kiến thức này giúp mình thiết kế thẻ sản phẩm đồng đều, tạo hiệu ứng <code>:hover</code> nổi bật cho nút mua hàng, xây dựng thanh menu điều hướng trực quan và phân cấp kiểu chữ rõ ràng giữa tên sản phẩm, giá bán với mô tả chi tiết. Thời gian tới, mình sẽ rèn luyện thêm CSS Flexbox và Grid để tối ưu bố cục đa cột chuyên nghiệp hơn.
+          </p>
+        </div>
+      </section>
+
+      <!-- ==================== PHẦN 3: BÀI THỰC HÀNH JAVASCRIPT (LAB 08, 09 & 10) ==================== -->
+      <div id="js-labs-section" class="labs-divider"></div>
+
+      <section class="hero-grid">
+        <aside class="card profile-card">
+          <img src="images/2.jpg" alt="Ảnh đại diện Nguyễn Thành Huy" class="avatar"
+               onerror="this.src='https://ui-avatars.com/api/?name=Nguyen+Thanh+Huy&background=f47721&color=fff&size=200'">
+          <h2 class="profile-name">Nguyễn Thành Huy</h2>
+          <p class="profile-sub">Sinh viên Thương mại điện tử — UEH</p>
+          <ul class="profile-meta">
+            <li><strong>MSSV:</strong> <span>89244020058</span></li>
+            <li><strong>Lớp HP:</strong> <span>Phát triển ứng dụng TMĐT</span></li>
+            <li><strong>Học phần:</strong> <span>Chương 4 – JavaScript</span></li>
+          </ul>
+          <a href="https://github.com/Huy462000" target="_blank" rel="noopener noreferrer" class="btn-github">
+            <i class="fa-brands fa-github"></i> GitHub: Huy462000
+          </a>
+        </aside>
+
+        <div class="card intro-card">
+          <span class="section-label">Giới thiệu bài thực hành Chương 4</span>
+          <h1>JavaScript &amp; jQuery (Lab 08, 09 &amp; 10)</h1>
+          <p>
+            Chuỗi bài thực hành gồm 03 bài Lab (<strong>Lab 08, Lab 09 và Lab 10</strong>) được thực hiện nhằm rèn luyện tư duy lập trình phía Client và làm chủ ngôn ngữ <strong>JavaScript</strong> trong phát triển ứng dụng web thương mại điện tử.
+          </p>
+          <p>
+            Nếu HTML tạo dựng khung nội dung và CSS đảm nhiệm diện mạo thẩm mỹ, thì JavaScript đóng vai trò "linh hồn" giúp trang web tương tác sống động: xử lý logic dữ liệu, phản hồi hành động người dùng theo thời gian thực, kiểm tra biểu mẫu và giao tiếp bất đồng bộ với máy chủ mà không cần tải lại trang.
+          </p>
+          <div class="highlight-box">
+            <strong>Phạm vi hoàn thành:</strong> Trọn vẹn 03 bài thực hành gồm <strong>Lab 08</strong> (Nền tảng ngôn ngữ JS), <strong>Lab 09</strong> (Thao tác cây DOM &amp; Sự kiện) và <strong>Lab 10</strong> (Thư viện jQuery, Hiệu ứng &amp; AJAX).
+          </div>
+        </div>
+      </section>
+
+      <section id="bai-tap-js">
+        <p class="section-label">Danh mục thực hành JavaScript</p>
+        <h2 class="section-title">Giới thiệu &amp; Liên kết từng bài Lab (08 – 10)</h2>
+
+        <div class="groups-grid">
+          <!-- LAB 08 -->
+          <article id="lab-08" class="card">
+            <div class="group-header">
+              <h3>Lab 08: Language Foundations</h3>
+              <span class="badge">JavaScript 1 · Nền tảng</span>
+            </div>
+            <p class="group-desc">
+              <strong>Giới thiệu thực hành:</strong> Làm quen với cách nhúng mã JavaScript vào tài liệu HTML, sử dụng Browser Console để kiểm thử và vận dụng biến, hàm, câu lệnh điều kiện, vòng lặp cùng các đối tượng tích hợp sẵn (<code>String</code>, <code>Date</code>, <code>Array</code>, <code>Object</code>) để tổ chức dữ liệu trang web.
+            </p>
+            <div class="ex-list">
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX1/lab08-walkthrough01.html" target="_blank">Ex 8.1 · Nhúng JS</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX2/lab08-walkthrough02.html" target="_blank">Ex 8.2 · Biến &amp; Kiểu</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX3/lab08-walkthrough03.html" target="_blank">Ex 8.3 · Điều kiện</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX4/lab08-walkthrough04.html" target="_blank">Ex 8.4 · Vòng lặp</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX5/lab08-walkthrough05.html" target="_blank">Ex 8.5 · Hàm (Functions)</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX6/lab08-walkthrough06.html" target="_blank">Ex 8.6 · String &amp; Date</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX7/lab08-walkthrough07.html" target="_blank">Ex 8.7 · Arrays</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab08/EX8/lab08-walkthrough08.html" target="_blank">Ex 8.8 · Objects</a>
+            </div>
+          </article>
+
+          <!-- LAB 09 -->
+          <article id="lab-09" class="card">
+            <div class="group-header">
+              <h3>Lab 09: DOM and Events</h3>
+              <span class="badge">JavaScript 2 · DOM &amp; Sự kiện</span>
+            </div>
+            <p class="group-desc">
+              <strong>Giới thiệu thực hành:</strong> Thực hành truy xuất phần tử HTML trong cây DOM, duyệt quan hệ nút cha – con, tạo mới hoặc xóa thẻ động, lắng nghe sự kiện chuột/bàn phím, đặt Breakpoint gỡ lỗi trong DevTools và kiểm tra tính hợp lệ dữ liệu Form.
+            </p>
+            <div class="ex-list">
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX1/lab09-walkthrough01.html" target="_blank">Ex 9.1 · DOM Selectors</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX2/lab09-walkthrough02.html" target="_blank">Ex 9.2 · Family Nodes</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX3/lab09-walkthrough03.html" target="_blank">Ex 9.3 · Modify DOM</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX4/lab09-walkthrough04.html" target="_blank">Ex 9.4 · Event Listeners</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX5/lab09-walkthrough05.html" target="_blank">Ex 9.5 · Load Event</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX5/lab09-walkthrough05.html" target="_blank">Ex 9.6 · Debugging</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX7/lab09-walkthrough07.html" target="_blank">Ex 9.7 · Form Focus</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab09/EX8/lab09-walkthrough08.html" target="_blank">Ex 9.8 · Form Validation</a>
+            </div>
+          </article>
+
+          <!-- LAB 10 -->
+          <article id="lab-10" class="card" style="grid-column: 1 / -1;">
+            <div class="group-header">
+              <h3>Lab 10: jQuery &amp; Asynchronous Requests</h3>
+              <span class="badge">JavaScript 3 · jQuery &amp; AJAX</span>
+            </div>
+            <p class="group-desc">
+              <strong>Giới thiệu thực hành:</strong> Tích hợp thư viện jQuery kèm giải pháp dự phòng cục bộ, sử dụng bộ chọn CSS rút gọn, kết nối chuỗi sự kiện, xây dựng các hiệu ứng chuyển động (Fade, Slide, Animate, Image Preview) và gọi Web Service lấy dữ liệu JSON bất đồng bộ qua <code>$.get()</code> và <code>jqXHR</code>.
+            </p>
+            <div class="ex-list">
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX1/lab10-walkthrough01.html" target="_blank">Ex 10.1 – 10.2 · Setup &amp; Selectors</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX3/lab10-walkthrough03.html" target="_blank">Ex 10.3 · Advanced Selectors</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX4/lab10-walkthrough04.html" target="_blank">Ex 10.4 · jQuery Listeners</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX5/lab10-walkthrough05.html" target="_blank">Ex 10.5 · Insert DOM</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX6/lab10-walkthrough06.html" target="_blank">Ex 10.6 · Simple Animation</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX7/lab10-walkthrough07.html" target="_blank">Ex 10.7 · Image Preview</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX8/lab10-walkthrough08.html" target="_blank">Ex 10.8 · Complex Animate</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX9/lab10-walkthrough09.html" target="_blank">Ex 10.9 · GET Requests</a>
+              <a class="ex-btn" href="JavaScript-Labs/Lab10/EX10/lab10-walkthrough10.html" target="_blank">Ex 10.10 · jqXHR Handling</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="kien-thuc-js">
+        <p class="section-label">Tổng hợp kỹ năng Chương 4</p>
+        <h2 class="section-title">Kiến thức và kỹ năng đạt được (Lab 08 – 10)</h2>
+        <div class="knowledge-grid">
+          <div class="k-item">
+            <i class="fa-solid fa-code"></i>
+            <h3>Nền tảng lập trình JS</h3>
+            <p>Sử dụng thành thạo biến, hàm, câu lệnh điều kiện, vòng lặp và thao tác dữ liệu với chuỗi, ngày tháng, mảng cùng đối tượng JavaScript.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-sitemap"></i>
+            <h3>Thao tác cây DOM động</h3>
+            <p>Truy xuất chính xác phần tử HTML, duyệt quan hệ cha – con – anh em, thay đổi nội dung và tạo mới hoặc xóa nút trực tiếp bằng mã lệnh.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-bolt"></i>
+            <h3>Xử lý sự kiện &amp; Gỡ lỗi</h3>
+            <p>Lắng nghe các thao tác người dùng (click, hover, focus, blur) và biết cách đặt Breakpoint trong Chrome DevTools để theo dõi luồng chạy.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-shield-halved"></i>
+            <h3>Kiểm tra Form đầu vào</h3>
+            <p>Chặn gửi biểu mẫu mặc định khi thiếu dữ liệu bắt buộc và hiển thị thông báo nhắc lỗi trực quan giúp nâng cao trải nghiệm người dùng.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <h3>jQuery &amp; Hoạt ảnh UI</h3>
+            <p>Viết mã ngắn gọn với bộ chọn jQuery, kết nối chuỗi sự kiện và xây dựng hiệu ứng trượt, mờ dần, phóng to xem trước ảnh mượt mà.</p>
+          </div>
+          <div class="k-item">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <h3>GET Request &amp; jqXHR</h3>
+            <p>Gửi yêu cầu lấy dữ liệu JSON từ Web Service bên ngoài và quản lý trạng thái thành công, báo lỗi, hoàn tất qua <code>.done()</code>, <code>.fail()</code>, <code>.always()</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="danh-gia-js">
+        <div class="eval-card">
+          <span class="section-label eval-label">Tự đánh giá sau khi hoàn thành Lab 08 – 10</span>
+          <h2>Đúc kết &amp; Ứng dụng vào Thương mại điện tử</h2>
+          <p>
+            Qua ba bài thực hành JavaScript, kỹ thuật tâm đắc nhất mình nắm bắt được là khả năng kết hợp giữa thao tác cây DOM, bắt sự kiện người dùng và gọi dữ liệu bất đồng bộ qua jQuery để cập nhật giao diện theo thời gian thực. Trong đó, <strong>Lab 09 và Lab 10</strong> mang lại nhiều giá trị thực tiễn nhất nhưng cũng đòi hỏi sự tỉ mỉ cao khi kiểm soát đường dẫn tài nguyên và gỡ lỗi sự kiện bằng DevTools. Những kiến thức này có thể áp dụng trực tiếp vào website thương mại điện tử như kiểm tra hợp lệ biểu mẫu đặt hàng, tạo hiệu ứng phóng to xem chi tiết ảnh sản phẩm, cập nhật giỏ hàng động và tải danh sách dữ liệu từ API. Thời gian tới, mình sẽ tiếp tục rèn luyện cách tổ chức mã sạch và tìm hiểu sâu hơn về JavaScript hiện đại (ES6+) cùng chuẩn Fetch API.
+          </p>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div id="tribute-drops" aria-label="Những giọt nước tri ân, hãy nhấn để khám phá lời chúc" aria-live="off">
@@ -458,234 +762,6 @@
     </div>
   </footer>
 
-  <!-- PHẦN BÀI THỰC HÀNH LAB 04: CSS CƠ BẢN -->
-  <div id="lab04-section" class="lab04-wrapper scroll-mt-20">
-    <header class="lab04-header">
-      <div class="nav-container">
-        <a href="../index.html" class="brand">
-          <span class="brand-badge">H<span class="dot">.</span></span>
-          <span>CSS CƠ BẢN — LAB 04</span>
-        </a>
-        <nav class="nav-links">
-          <a href="#thong-tin">Thông tin</a>
-          <a href="#bai-tap">13 Exercises</a>
-          <a href="#kien-thuc">Kiến thức</a>
-          <a href="#danh-gia">Tự đánh giá</a>
-          <a href="#home" class="nav-back">↑ Portfolio chính</a>
-        </nav>
-      </div>
-    </header>
-
-    <main class="lab04-main">
-      <!-- 4.1 Thông tin cá nhân & 4.2 Giới thiệu -->
-      <section id="thong-tin" class="lab04-hero-grid">
-        <aside class="card profile-card">
-          <img src="images/2.jpg" alt="Ảnh đại diện Nguyễn Thành Huy" class="avatar"
-               onerror="this.src='https://ui-avatars.com/api/?name=Nguyen+Thanh+Huy&background=f47721&color=fff&size=200'">
-          <h2 class="profile-name">Nguyễn Thành Huy</h2>
-          <p class="profile-sub">Sinh viên Thương mại điện tử — UEH</p>
-          <ul class="profile-meta">
-            <li><strong>MSSV:</strong> <span>89244020058</span></li>
-            <li><strong>Lớp HP:</strong> <span>Phát triển ứng dụng TMĐT</span></li>
-            <li><strong>Học phần:</strong> <span>Chương 3 – Lab 04</span></li>
-          </ul>
-          <a href="https://github.com/Huy462000" target="_blank" rel="noopener noreferrer" class="btn-github">
-            <i class="fa-brands fa-github"></i> GitHub: Huy462000
-          </a>
-        </aside>
-
-        <div class="card intro-card">
-          <span class="section-label">Giới thiệu bài thực hành</span>
-          <h1>Lab 04: Introduction to CSS</h1>
-          <p>
-            Bài thực hành tập trung làm chủ ngôn ngữ định kiểu <strong>CSS (Cascading Style Sheets)</strong> để tách biệt hoàn toàn phần cấu trúc nội dung (HTML) khỏi phần trình bày thẩm mỹ trên trang web.
-          </p>
-          <p>
-            Trong phát triển website hiện đại, CSS giữ vai trò quyết định đến bố cục thị giác, hệ thống màu sắc, kiểu chữ, tính tương thích trên đa thiết bị (Responsive) và nâng cao trải nghiệm tương tác của người dùng ngay từ giây đầu tiên truy cập.
-          </p>
-          <div class="highlight-box">
-            <strong>Phạm vi hoàn thành:</strong> Đầy đủ 13 bài thực hành (Exercise 4.1 – 4.13), bao gồm file <code>lab04-exercise02.html</code> được xây dựng bổ sung từ Exercise 4.1 theo đúng hướng dẫn.
-          </div>
-        </div>
-      </section>
-
-      <!-- 4.3 Danh sách và liên kết đến các Exercise -->
-      <section id="bai-tap">
-        <p class="section-label">Danh mục thực hành</p>
-        <h2 class="section-title">Liên kết trực tiếp 13 Exercises (LAB04)</h2>
-
-        <div class="groups-grid">
-          <!-- Nhóm 1 -->
-          <article class="card">
-            <div class="group-header">
-              <h3>Nhóm 1: Phương pháp nhúng CSS</h3>
-              <span class="badge">Exercise 4.1 – 4.3</span>
-            </div>
-            <p class="group-desc">Phân biệt Inline styles, Embedded style sheets và tách file External style sheets.</p>
-            <div class="ex-list">
-              <a class="ex-btn" href="LAB04/EX1/lab04-exercise01.html" target="_blank">Ex 4.1 · Inline</a>
-              <a class="ex-btn" href="LAB04/EX2/lab04-exercise02.html" target="_blank">Ex 4.2 · Embedded</a>
-              <a class="ex-btn" href="LAB04/EX3/lab04-exercise03.html" target="_blank">Ex 4.3 · External</a>
-            </div>
-          </article>
-
-          <!-- Nhóm 2 -->
-          <article class="card">
-            <div class="group-header">
-              <h3>Nhóm 2: Bộ chọn CSS Selectors</h3>
-              <span class="badge">Exercise 4.4 – 4.7</span>
-            </div>
-            <p class="group-desc">Chọn phần tử theo thẻ, class, id, thuộc tính, trạng thái pseudo-class và quan hệ phân cấp.</p>
-            <div class="ex-list">
-              <a class="ex-btn" href="LAB04/EX4/lab04-exercise04.html" target="_blank">Ex 4.4 · ID & Class</a>
-              <a class="ex-btn" href="LAB04/EX5/lab04-exercise05.html" target="_blank">Ex 4.5 · Attribute</a>
-              <a class="ex-btn" href="LAB04/EX6/lab04-exercise06.html" target="_blank">Ex 4.6 · Pseudo & List</a>
-              <a class="ex-btn" href="LAB04/EX7/lab04-exercise07.html" target="_blank">Ex 4.7 · Contextual</a>
-            </div>
-          </article>
-
-          <!-- Nhóm 3 -->
-          <article class="card">
-            <div class="group-header">
-              <h3>Nhóm 3: Cascade, Box Model & Nền</h3>
-              <span class="badge">Exercise 4.8 – 4.10</span>
-            </div>
-            <p class="group-desc">Độ ưu tiên Specificity, CSS Reset, mô hình hộp margin/border/padding và kỹ thuật CSS Sprite.</p>
-            <div class="ex-list">
-              <a class="ex-btn" href="LAB04/EX8/lab04-exercise08.html" target="_blank">Ex 4.8 · Cascade</a>
-              <a class="ex-btn" href="LAB04/EX9/lab04-exercise09.html" target="_blank">Ex 4.9 · Box Model</a>
-              <a class="ex-btn" href="LAB04/EX10/lab04-exercise10.html" target="_blank">Ex 4.10 · Sprite BG</a>
-            </div>
-          </article>
-
-          <!-- Nhóm 4 -->
-          <article class="card">
-            <div class="group-header">
-              <h3>Nhóm 4: Kiểu chữ & Đoạn văn</h3>
-              <span class="badge">Exercise 4.11 – 4.13</span>
-            </div>
-            <p class="group-desc">Đơn vị kích thước tương đối rem/px, nhúng Google Fonts và căn chỉnh văn bản, đổ bóng chữ.</p>
-            <div class="ex-list">
-              <a class="ex-btn" href="LAB04/EX11/lab04-exercise11.html" target="_blank">Ex 4.11 · Font Sizes</a>
-              <a class="ex-btn" href="LAB04/EX12/lab04-exercise12.html" target="_blank">Ex 4.12 · Web Fonts</a>
-              <a class="ex-btn" href="LAB04/EX13/lab04-exercise13.html" target="_blank">Ex 4.13 · Paragraphs</a>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 4.4 Những kiến thức và kỹ năng đã học được -->
-      <section id="kien-thuc">
-        <p class="section-label">Tổng hợp kỹ năng</p>
-        <h2 class="section-title">Kiến thức và kỹ năng đạt được</h2>
-        <div class="knowledge-grid">
-          <div class="k-item">
-            <i class="fa-solid fa-layer-group"></i>
-            <h3>Tổ chức & Nhúng CSS</h3>
-            <p>Biết cách tách mã CSS ra file độc lập (External) để tái sử dụng cho nhiều trang thay vì viết lặp lại inline trên từng thẻ HTML.</p>
-          </div>
-          <div class="k-item">
-            <i class="fa-solid fa-crosshairs"></i>
-            <h3>Bộ chọn chính xác</h3>
-            <p>Kết hợp linh hoạt giữa class, id, thuộc tính và quan hệ cha-con để định dạng đúng vùng giao diện mà không làm ảnh hưởng thành phần khác.</p>
-          </div>
-          <div class="k-item">
-            <i class="fa-solid fa-scale-balanced"></i>
-            <h3>Cascade & Specificity</h3>
-            <p>Hiểu cơ chế tính điểm ưu tiên của trình duyệt giữa Inline, ID, Class và thứ tự viết code để xử lý xung đột định dạng nhanh chóng.</p>
-          </div>
-          <div class="k-item">
-            <i class="fa-solid fa-vector-square"></i>
-            <h3>Làm chủ CSS Box Model</h3>
-            <p>Kiểm soát chặt chẽ khoảng thở bên trong (padding), khung viền (border) và khoảng cách bên ngoài (margin) sau khi xóa mặc định trình duyệt.</p>
-          </div>
-          <div class="k-item">
-            <i class="fa-solid fa-icons"></i>
-            <h3>Xử lý nền & CSS Sprite</h3>
-            <p>Biết cách tối ưu tốc độ tải trang bằng việc gom nhiều biểu tượng vào một ảnh chung và cắt hiển thị bằng tọa độ âm <code>background-position</code>.</p>
-          </div>
-          <div class="k-item">
-            <i class="fa-solid fa-font"></i>
-            <h3>Typography hiện đại</h3>
-            <p>Sử dụng đơn vị <code>rem</code> kết hợp Google Fonts và giãn dòng hợp lý giúp nội dung văn bản sắc nét, dễ đọc trên mọi kích cỡ màn hình.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- 4.5 Tự đánh giá sau khi hoàn thành -->
-      <section id="danh-gia">
-        <div class="eval-card">
-          <span class="section-label eval-label">Tự đánh giá sau khi hoàn thành</span>
-          <h2>Đúc kết & Ứng dụng vào Thương mại điện tử</h2>
-          <p>
-            Qua Lab 04, kỹ thuật quan trọng nhất mình nắm được là tư duy kiểm soát bố cục bằng <strong>CSS Box Model</strong> và độ ưu tiên <strong>Specificity</strong>. Bài tập thử thách nhưng thú vị nhất là <strong>Exercise 4.10</strong> về <em>CSS Sprite</em>, vì đòi hỏi tính toán chính xác tọa độ âm để cắt đúng biểu tượng từ ảnh ghép chung. Trong thực tế xây dựng website thương mại điện tử như dự án cửa hàng trực tuyến, các kiến thức này giúp mình thiết kế thẻ sản phẩm đồng đều, tạo hiệu ứng <code>:hover</code> nổi bật cho nút mua hàng, xây dựng thanh menu điều hướng trực quan và phân cấp kiểu chữ rõ ràng giữa tên sản phẩm, giá bán với mô tả chi tiết. Thời gian tới, mình sẽ rèn luyện thêm CSS Flexbox và Grid để tối ưu bố cục đa cột chuyên nghiệp hơn.
-          </p>
-        </div>
-      </section>
-    </main>
-
-    <footer class="lab04-footer">
-      <p>© 2026 Nguyễn Thành Huy — Bài thực hành CSS Cơ Bản (Lab 04) · Đại học Kinh tế TP.HCM (UEH)</p>
-    </footer>
-  </div>
-
-  <style>
-    .skill-tag { display: inline-flex; border: 1px solid #e8e7e4; border-radius: 9999px; background: #fff; padding: .55rem .85rem; font-size: .8rem; font-weight: 600; color: #555b64; transition: border-color .2s, color .2s, background .2s; }
-    .skill-tag:hover { border-color: #f7c59f; background: #fff5eb; color: #df6416; }
-    .tool-tag { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid #e8e7e4; border-radius: .75rem; background: #fff; padding: .65rem .85rem; font-size: .8rem; font-weight: 700; color: #343942; transition: border-color .2s, transform .2s; }
-    .tool-tag:hover { transform: translateY(-2px); border-color: #f7c59f; }
-
-    /* Giao diện bảo vệ cho phần Lab 04 bên dưới */
-    .lab04-wrapper { background: #f8fafc; border-top: 2px solid #ffead5; margin-top: 2rem; }
-    .lab04-header { background: #ffffff; border-bottom: 1px solid rgba(32,36,43,.08); padding: 1.1rem 1.5rem; }
-    .lab04-wrapper .nav-container { max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
-    .lab04-wrapper .brand { display: inline-flex; align-items: center; gap: .75rem; font-weight: 800; color: #20242b; text-decoration: none; }
-    .lab04-wrapper .brand-badge { display: inline-grid; place-items: center; width: 2.35rem; height: 2.35rem; border-radius: .65rem; background: #20242b; color: #fff; font-weight: 800; }
-    .lab04-wrapper .brand-badge .dot { color: #fb923c; }
-    .lab04-wrapper .nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; font-size: .9rem; font-weight: 600; color: #6d727c; }
-    .lab04-wrapper .nav-links a:hover { color: #df6416; }
-    .lab04-wrapper .nav-back { background: #20242b; color: #fff !important; padding: .5rem 1rem; border-radius: .65rem; }
-
-    .lab04-main { max-width: 1200px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; display: flex; flex-direction: column; gap: 3.5rem; }
-    .lab04-hero-grid { display: grid; grid-template-columns: 320px 1fr; gap: 1.75rem; align-items: start; }
-    @media (max-width: 860px) { .lab04-hero-grid { grid-template-columns: 1fr; } }
-
-    .lab04-wrapper .card { background: #ffffff; border: 1px solid rgba(32,36,43,.08); border-radius: 1.5rem; padding: 1.75rem; box-shadow: 0 10px 35px rgba(32,36,43,.05); }
-    .lab04-wrapper .profile-card { text-align: center; }
-    .lab04-wrapper .avatar { width: 112px; height: 112px; border-radius: 9999px; object-fit: cover; margin: 0 auto 1rem; border: 4px solid #ffead5; }
-    .lab04-wrapper .profile-name { font-size: 1.35rem; font-weight: 800; color: #20242b; }
-    .lab04-wrapper .profile-sub { font-size: .9rem; color: #6d727c; margin-top: .25rem; }
-    .lab04-wrapper .profile-meta { text-align: left; margin: 1.25rem 0; padding-top: 1rem; border-top: 1px solid rgba(32,36,43,.07); display: flex; flex-direction: column; gap: .6rem; font-size: .9rem; }
-    .lab04-wrapper .btn-github { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; width: 100%; background: #20242b; color: #fff; font-weight: 700; font-size: .875rem; padding: .75rem 1rem; border-radius: .85rem; transition: background .2s; }
-    .lab04-wrapper .btn-github:hover { background: #df6416; }
-
-    .lab04-wrapper .section-label { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #df6416; }
-    .lab04-wrapper .intro-card h1 { font-size: 2rem; font-weight: 800; color: #20242b; margin: .5rem 0 1rem; }
-    .lab04-wrapper .intro-card p { color: #555b64; line-height: 1.75; margin-bottom: 1rem; }
-    .lab04-wrapper .highlight-box { background: #fff5eb; border-left: 4px solid #f47721; padding: 1rem 1.25rem; border-radius: .75rem; font-size: .925rem; color: #20242b; }
-
-    .lab04-wrapper .section-title { font-size: 1.75rem; font-weight: 800; color: #20242b; margin: .35rem 0 1.5rem; }
-    .lab04-wrapper .groups-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.25rem; }
-    .lab04-wrapper .group-header { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
-    .lab04-wrapper .group-header h3 { font-size: 1.05rem; font-weight: 800; color: #20242b; }
-    .lab04-wrapper .badge { background: #ffead5; color: #df6416; font-size: .72rem; font-weight: 700; padding: .25rem .65rem; border-radius: 9999px; white-space: nowrap; }
-    .lab04-wrapper .group-desc { font-size: .875rem; color: #6d727c; line-height: 1.6; margin-bottom: 1.15rem; }
-    .lab04-wrapper .ex-list { display: flex; flex-wrap: wrap; gap: .5rem; }
-    .lab04-wrapper .ex-btn { display: inline-flex; align-items: center; background: #fffaf5; border: 1px solid #f7c59f; color: #df6416; font-size: .8rem; font-weight: 700; padding: .45rem .8rem; border-radius: .65rem; transition: all .2s; }
-    .lab04-wrapper .ex-btn:hover { background: #f47721; color: #fff; border-color: #f47721; }
-
-    .lab04-wrapper .knowledge-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
-    .lab04-wrapper .k-item { background: #ffffff; border: 1px solid rgba(32,36,43,.08); border-radius: 1.25rem; padding: 1.5rem; }
-    .lab04-wrapper .k-item i { font-size: 1.35rem; color: #f47721; margin-bottom: .75rem; }
-    .lab04-wrapper .k-item h3 { font-size: 1.05rem; font-weight: 800; color: #20242b; margin-bottom: .4rem; }
-    .lab04-wrapper .k-item p { font-size: .9rem; color: #6d727c; line-height: 1.65; }
-
-    .lab04-wrapper .eval-card { background: #20242b; color: #ffffff; border-radius: 1.75rem; padding: 2.25rem; }
-    .lab04-wrapper .eval-label { color: #fb923c !important; }
-    .lab04-wrapper .eval-card h2 { font-size: 1.65rem; font-weight: 800; margin: .5rem 0 1rem; }
-    .lab04-wrapper .eval-card p { color: rgba(255,255,255,.78); line-height: 1.8; }
-    .lab04-footer { text-align: center; padding: 1.75rem 1rem; font-size: .875rem; color: #6d727c; border-top: 1px solid rgba(32,36,43,.08); background: #ffffff; }
-  </style>
   <script>
     const menuToggle = document.getElementById("menu-toggle");
     const navLinks = document.getElementById("nav-links");
@@ -787,9 +863,7 @@
         context.setTransform(ratio, 0, 0, ratio, 0, 0);
       }
 
-      function random(min, max) {
-        return min + Math.random() * (max - min);
-      }
+      function random(min, max) { return min + Math.random() * (max - min); }
 
       function makeDrop(startAbove = false) {
         const button = document.createElement("button");
@@ -818,12 +892,6 @@
 
         const drop = { element: button, x, y, width, height, angle, opacity };
         button.addEventListener("click", () => burstDrop(drop));
-        button.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            burstDrop(drop);
-          }
-        });
         dropLayer.append(button);
         setDropPosition(drop);
         drops.push(drop);
@@ -851,23 +919,13 @@
 
       function playTriumphantStinger() {
         const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-        if (!AudioContextConstructor) {
-          soundStatus.textContent = "Trình duyệt chưa hỗ trợ Web Audio. Thêm tệp nhạc vào BACKGROUND_MUSIC_URL để thay thế.";
-          soundStatus.hidden = false;
-          return;
-        }
-
+        if (!AudioContextConstructor) return;
         try {
           audioContext ||= new AudioContextConstructor();
           if (audioContext.state === "suspended") audioContext.resume();
           const master = audioContext.createGain();
-          const limiter = audioContext.createDynamicsCompressor();
           master.gain.setValueAtTime(.72, audioContext.currentTime);
-          limiter.threshold.setValueAtTime(-14, audioContext.currentTime);
-          limiter.ratio.setValueAtTime(4, audioContext.currentTime);
-          master.connect(limiter);
-          limiter.connect(audioContext.destination);
-
+          master.connect(audioContext.destination);
           const start = audioContext.currentTime + .025;
           const notes = [
             [146.83, 0, .62], [220, .16, .56], [293.66, .32, .52],
@@ -875,52 +933,21 @@
             [739.99, .96, .55], [587.33, 1.15, .48], [440, 1.34, .48],
             [587.33, 1.53, .48], [739.99, 1.72, .48], [880, 1.91, .85]
           ];
-
           notes.forEach(([frequency, offset, duration], index) => {
             const noteStart = start + offset;
             const oscillator = audioContext.createOscillator();
-            const overtone = audioContext.createOscillator();
-            const filter = audioContext.createBiquadFilter();
             const envelope = audioContext.createGain();
-            oscillator.type = "sawtooth";
+            oscillator.type = "triangle";
             oscillator.frequency.setValueAtTime(frequency, noteStart);
-            overtone.type = "triangle";
-            overtone.frequency.setValueAtTime(frequency * 2, noteStart);
-            filter.type = "lowpass";
-            filter.frequency.setValueAtTime(1900, noteStart);
             envelope.gain.setValueAtTime(.001, noteStart);
             envelope.gain.linearRampToValueAtTime(index === notes.length - 1 ? .13 : .095, noteStart + .035);
-            envelope.gain.setValueAtTime(index === notes.length - 1 ? .13 : .095, noteStart + duration * .55);
             envelope.gain.exponentialRampToValueAtTime(.001, noteStart + duration);
-            oscillator.connect(filter);
-            overtone.connect(filter);
-            filter.connect(envelope);
+            oscillator.connect(envelope);
             envelope.connect(master);
             oscillator.start(noteStart);
-            overtone.start(noteStart);
             oscillator.stop(noteStart + duration + .015);
-            overtone.stop(noteStart + duration + .015);
           });
-
-          [[73.42, 0], [110, .78], [146.83, 1.55]].forEach(([frequency, offset]) => {
-            const noteStart = start + offset;
-            const bass = audioContext.createOscillator();
-            const bassGain = audioContext.createGain();
-            bass.type = "triangle";
-            bass.frequency.setValueAtTime(frequency, noteStart);
-            bassGain.gain.setValueAtTime(.001, noteStart);
-            bassGain.gain.linearRampToValueAtTime(.22, noteStart + .04);
-            bassGain.gain.exponentialRampToValueAtTime(.001, noteStart + .48);
-            bass.connect(bassGain);
-            bassGain.connect(master);
-            bass.start(noteStart);
-            bass.stop(noteStart + .5);
-          });
-        } catch (error) {
-          soundStatus.textContent = "Không thể phát đoạn nhạc tri ân trong trình duyệt này.";
-          soundStatus.hidden = false;
-          console.error("Không thể phát nhạc tri ân:", error);
-        }
+        } catch (error) { console.error(error); }
       }
 
       function burstDrop(drop) {
@@ -932,8 +959,7 @@
         if (index !== -1) drops.splice(index, 1);
         addParticles(lastDropPoint.x, lastDropPoint.y, prefersReducedMotion ? 8 : 20, [
           "rgba(255,255,255,", "rgba(56,189,248,", "rgba(167,139,250,",
-          "rgba(251,113,133,", "rgba(52,211,153,", "rgba(251,191,36,",
-          "rgba(244,114,182,", "rgba(129,140,248,"
+          "rgba(251,113,133,", "rgba(52,211,153,", "rgba(251,191,36,"
         ]);
         if (!soundPreferenceSet && !soundEnabled) {
           soundEnabled = true;
@@ -941,9 +967,7 @@
           soundButton.innerHTML = '<i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>Âm thanh bật</span>';
         }
         if (soundEnabled) playTriumphantStinger();
-        window.setTimeout(() => {
-          if (!tributeDialog.open) tributeDialog.showModal();
-        }, 170);
+        window.setTimeout(() => { if (!tributeDialog.open) tributeDialog.showModal(); }, 170);
         startAnimation();
         window.setTimeout(() => drop.element.remove(), 220);
       }
@@ -966,20 +990,15 @@
             setDropPosition(drop);
           }
         }
-
         if (currentVelocity !== 0 && drops.length < maxDrops && now - lastSpawnTime > 620) {
           makeDrop(true);
           lastSpawnTime = now;
         }
-
         context.clearRect(0, 0, window.innerWidth, window.innerHeight);
         for (let index = particles.length - 1; index >= 0; index -= 1) {
           const particle = particles[index];
           particle.life -= delta;
-          if (particle.life <= 0) {
-            particles.splice(index, 1);
-            continue;
-          }
+          if (particle.life <= 0) { particles.splice(index, 1); continue; }
           particle.x += particle.vx * delta;
           particle.y += particle.vy * delta;
           particle.vy += 115 * delta;
@@ -989,27 +1008,19 @@
           context.arc(particle.x, particle.y, particle.radius * (.45 + alpha), 0, Math.PI * 2);
           context.fill();
         }
-
         if (Math.abs(currentVelocity) >= 3 || particles.length || (now - lastScrollEvent < 130 && targetVelocity !== 0)) {
           frameId = window.requestAnimationFrame(animate);
-        } else {
-          currentVelocity = 0;
-          previousFrameTime = 0;
-        }
+        } else { currentVelocity = 0; previousFrameTime = 0; }
       }
 
-      function startAnimation() {
-        if (!frameId) frameId = window.requestAnimationFrame(animate);
-      }
+      function startAnimation() { if (!frameId) frameId = window.requestAnimationFrame(animate); }
 
       function handleScroll() {
         const now = performance.now();
         const scrollY = window.scrollY;
         const elapsed = lastScrollTime ? Math.max(now - lastScrollTime, 24) : 24;
         const delta = scrollY - lastScrollY;
-        lastScrollY = scrollY;
-        lastScrollTime = now;
-        lastScrollEvent = now;
+        lastScrollY = scrollY; lastScrollTime = now; lastScrollEvent = now;
         if (delta !== 0) {
           const measuredVelocity = (delta / elapsed) * 1000 * .58;
           targetVelocity = Math.sign(measuredVelocity) * Math.min(Math.max(Math.abs(measuredVelocity), 55), 650);
@@ -1019,13 +1030,10 @@
 
       function updateDropsForResize() {
         if (window.innerWidth === lastWidth && window.innerHeight === lastHeight) return;
-        lastWidth = window.innerWidth;
-        lastHeight = window.innerHeight;
+        lastWidth = window.innerWidth; lastHeight = window.innerHeight;
         maxDrops = window.innerWidth < 640 ? 10 : 18;
         resizeCanvas();
-        while (drops.length > maxDrops) {
-          drops.pop().element.remove();
-        }
+        while (drops.length > maxDrops) drops.pop().element.remove();
         while (drops.length < maxDrops) makeDrop();
         drops.forEach((drop) => {
           drop.x = Math.min(drop.x, window.innerWidth - drop.width);
@@ -1034,76 +1042,23 @@
         });
       }
 
-      soundButton.addEventListener("click", async () => {
+      soundButton.addEventListener("click", () => {
         soundPreferenceSet = true;
         soundEnabled = !soundEnabled;
         soundButton.setAttribute("aria-pressed", String(soundEnabled));
         soundButton.innerHTML = soundEnabled
           ? '<i class="fa-solid fa-volume-high" aria-hidden="true"></i><span>Âm thanh bật</span>'
           : '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span>Âm thanh tắt</span>';
-        soundStatus.hidden = false;
-
-        if (soundEnabled && BACKGROUND_MUSIC_URL) {
-          try {
-            if (!backgroundMusic) {
-              backgroundMusic = new Audio(BACKGROUND_MUSIC_URL);
-              backgroundMusic.loop = true;
-              backgroundMusic.volume = BACKGROUND_MUSIC_VOLUME;
-            }
-            await backgroundMusic.play();
-            soundStatus.textContent = "Nhạc nền đang phát. Nhấn nút âm thanh lần nữa để tắt.";
-          } catch (error) {
-            soundEnabled = false;
-            soundButton.setAttribute("aria-pressed", "false");
-            soundButton.innerHTML = '<i class="fa-solid fa-volume-xmark" aria-hidden="true"></i><span>Âm thanh tắt</span>';
-            soundStatus.textContent = "Không phát được nhạc nền. Kiểm tra BACKGROUND_MUSIC_URL và quyền truy cập tệp.";
-            console.error("Không thể phát nhạc nền tri ân:", error);
-          }
-        } else if (soundEnabled) {
-          soundStatus.textContent = "Âm thanh đã bật. Nhấn một giọt nước để nghe đoạn nhạc tri ân.";
-          try {
-            const AudioContextConstructor = window.AudioContext || window.webkitAudioContext;
-            if (AudioContextConstructor) {
-              audioContext ||= new AudioContextConstructor();
-              if (audioContext.state === "suspended") await audioContext.resume();
-            }
-          } catch (error) {
-            soundStatus.textContent = "Không thể bật âm thanh trong trình duyệt này.";
-            console.error("Không thể khởi tạo Web Audio:", error);
-          }
-        } else {
-          if (backgroundMusic) backgroundMusic.pause();
-          soundStatus.textContent = "Âm thanh đã tắt.";
-        }
-
-        window.setTimeout(() => {
-          soundStatus.hidden = true;
-        }, 6000);
       });
 
       document.getElementById("tribute-close").addEventListener("click", () => tributeDialog.close());
       document.getElementById("tribute-close-cta").addEventListener("click", () => tributeDialog.close());
-      tributeDialog.addEventListener("click", (event) => {
-        if (event.target === tributeDialog) tributeDialog.close();
-      });
+      tributeDialog.addEventListener("click", (event) => { if (event.target === tributeDialog) tributeDialog.close(); });
 
       window.addEventListener("scroll", handleScroll, { passive: true });
       window.addEventListener("resize", updateDropsForResize, { passive: true });
-      window.addEventListener("orientationchange", updateDropsForResize, { passive: true });
-      window.addEventListener("pagehide", () => {
-        if (frameId) window.cancelAnimationFrame(frameId);
-        if (backgroundMusic) backgroundMusic.pause();
-      });
-
       resizeCanvas();
       for (let index = 0; index < maxDrops; index += 1) makeDrop();
-
-      dropLayer.addEventListener("pointermove", (event) => {
-        const target = event.target.closest(".tribute-drop");
-        if (!target || target.disabled) return;
-        const rect = target.getBoundingClientRect();
-        target.style.setProperty("--pointer-x", `${event.clientX - rect.left}px`);
-      }, { passive: true });
     })();
   </script>
 </body>

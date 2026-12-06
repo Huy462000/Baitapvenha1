@@ -1,0 +1,157 @@
+:root {
+  --primary: #1e40af;
+  --primary-light: #eff6ff;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --bg: #f8fafc;
+  --card: #ffffff;
+  --border: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  padding: 30px 15px;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+h1, h2, h3 {
+  color: var(--primary);
+}
+
+h1 {
+  font-size: 1.75rem;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 1.3rem;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+/* Mục 3.1: Thông tin cá nhân */
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  background-color: var(--primary-light);
+}
+
+.profile-info p {
+  margin: 4px 0;
+  font-size: 0.98rem;
+}
+
+.profile-info a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.profile-info a:hover {
+  text-decoration: underline;
+}
+
+/* Mục 3.3: Bảng danh sách Lab */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background-color: var(--primary-light);
+  color: var(--primary);
+}
+
+.btn-link {
+  display: inline-block;
+  padding: 6px 14px;
+  background-color: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: background 0.2s;
+}
+
+.btn-link:hover {
+  background-color: #1d4ed8;
+}
+
+/* Mục 3.4: Kiến thức đã học */
+.lab-skill {
+  margin-bottom: 16px;
+}
+
+.lab-skill:last-child {
+  margin-bottom: 0;
+}
+
+.lab-skill h3 {
+  font-size: 1.08rem;
+  margin-bottom: 6px;
+}
+
+.lab-skill ul {
+  padding-left: 20px;
+}
+
+.lab-skill li {
+  margin-bottom: 4px;
+}
+
+/* Mục 3.5: Tự đánh giá */
+.reflection {
+  background-color: var(--primary-light);
+  border-left: 4px solid var(--primary);
+  padding: 16px 20px;
+  border-radius: 0 8px 8px 0;
+  text-align: justify;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin-top: 10px;
+}
